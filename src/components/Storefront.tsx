@@ -517,7 +517,7 @@ function CustomEdition() {
             </button>
           </Reveal>
         </div>
-        <div className="relative h-[420px] md:h-[560px] lg:h-auto lg:min-h-[680px]">
+        <div className="relative h-[400px] md:h-[560px] lg:h-auto lg:min-h-[680px]">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(184,83,42,0.16),transparent_60%)]" />
           <div className="absolute left-4 top-4 z-10 font-mono text-[9px] uppercase tracking-[0.24em] text-[#F8F6F1]/50 md:left-6 md:top-6">Drag to rotate · 360°</div>
           <div className="absolute right-4 top-4 z-10 flex items-center gap-2 md:right-6 md:top-6">

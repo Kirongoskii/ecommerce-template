@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
+import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
 export interface Colorway {
   id: string;
@@ -10,9 +11,9 @@ export interface Colorway {
 }
 
 export const COLORWAYS: Colorway[] = [
-  { id: "cognac", name: "Saddle Cognac", hex: "#7E4526" },
+  { id: "cognac", name: "Saddle Cognac", hex: "#6B3A1E" },
   { id: "obsidian", name: "Obsidian Black", hex: "#1B1B19" },
-  { id: "sand", name: "Savanna Sand", hex: "#C9B08C" },
+  { id: "sand", name: "Savanna Sand", hex: "#B89B74" },
   { id: "ochre", name: "Burnt Ochre", hex: "#B8532A" },
 ];
 
@@ -128,7 +129,7 @@ export default function ProductViewer3D({ colorway, onReady }: Props) {
     renderer.shadowMap.enabled = true;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.95;
+    renderer.toneMappingExposure = 0.9;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     mount.appendChild(renderer.domElement);
     renderer.domElement.style.width = "100%";
@@ -140,10 +141,16 @@ export default function ProductViewer3D({ colorway, onReady }: Props) {
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
 
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+    scene.environmentIntensity = 0.55;
+
     // Studio lighting
     scene.add(new THREE.HemisphereLight(0xfff6ea, 0x2a2622, 0.75));
     const key = new THREE.DirectionalLight(0xfff1de, 2.6);
     key.position.set(-4.5, 7, 5);
+    key.intensity = 2.2;
     key.castShadow = true;
     key.shadow.mapSize.set(2048, 2048);
     key.shadow.camera.left = -5;
@@ -193,7 +200,8 @@ export default function ProductViewer3D({ colorway, onReady }: Props) {
       metalness: 0.0,
       clearcoat: 0.35,
       clearcoatRoughness: 0.45,
-      sheen: 0.4,
+      sheen: 0.6,
+      sheenRoughness: 0.6,
       sheenColor: new THREE.Color(0xffffff),
     });
     const leatherDark = leather.clone();
