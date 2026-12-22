@@ -1,5 +1,15 @@
 import { NextResponse } from "next/server";
 import { PRODUCTS, formatKsh } from "@/data/catalog";
+import { getSupabaseServerClient } from "@/lib/supabase";
+
+async function unavailableSkus(): Promise<Set<string>> {
+  try {
+    const { data } = await getSupabaseServerClient().from("store_products").select("sku, stock_qty, active");
+    return new Set((data ?? []).filter((p) => p.stock_qty <= 0 || !p.active).map((p) => p.sku as string));
+  } catch {
+    return new Set();
+  }
+}
 
 export const dynamic = "force-dynamic";
 
@@ -106,17 +116,21 @@ export async function POST(request: Request) {
           const text = json?.candidates?.[0]?.content?.parts?.[0]?.text ?? "";
           const parsed = JSON.parse(text);
           if (parsed && typeof parsed.reply === "string") {
-            const recs = Array.isArray(parsed.recommendations)
+            const gone = await unavailableSkus();
+          const recs = Array.isArray(parsed.recommendations)
               ? parsed.recommendations.map(String).filter((s: string) => PRODUCTS.some((p) => p.sku === s)).slice(0, 3)
               : [];
-            return NextResponse.json({ reply: parsed.reply, recommendations: recs, source: "gemini" } satisfies StylistReply);
+            return NextResponse.json({ reply: parsed.reply, recommendations: recs.filter((s: string) => !gone.has(s)), source: "gemini" } satisfies StylistReply);
           }
         }
       } catch {
         /* fall through */
       }
     }
-    return NextResponse.json(structuredFallback(message));
+    const out = structuredFallback(message);
+    const gone = await unavailableSkus();
+    out.recommendations = out.recommendations.filter((s) => !gone.has(s));
+    return NextResponse.json(out);
   } catch (err) {
     return NextResponse.json({ error: err instanceof Error ? err.message : "Stylist unavailable" }, { status: 500 });
   }

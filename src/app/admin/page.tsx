@@ -176,7 +176,7 @@ export default function AdminPage() {
         <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex border border-[#111110]">
             {(["orders", "inventory"] as const).map((t) => (
-              <button key={t} onClick={() => setTab(t)} className={"h-10 px-5 font-mono text-[10px] uppercase tracking-[0.2em] " + (tab === t ? "bg-[#111110] text-[#F8F6F1]" : "")}>
+              <button key={t} onClick={() => { setTab(t); setSearch(""); }} className={"h-10 px-5 font-mono text-[10px] uppercase tracking-[0.2em] " + (tab === t ? "bg-[#111110] text-[#F8F6F1]" : "")}>
                 {t === "orders" ? "Orders (" + orders.length + ")" : "Inventory (" + products.length + ")"}
               </button>
             ))}
