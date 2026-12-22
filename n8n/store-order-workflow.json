@@ -1,0 +1,78 @@
+{
+  "name": "Kora Studio — Store Order Intake & Status Alerts",
+  "nodes": [
+    {
+      "id": "webhook-trigger",
+      "name": "Kora Studio Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "kora-studio-orders",
+        "responseMode": "onReceived"
+      }
+    },
+    {
+      "id": "format-summary",
+      "name": "Format Order & WhatsApp Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        520,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const body = $input.first().json.body || $input.first().json;\nreturn [{ json: { event: body.event, code: body.code, orderSummary: body.summary, whatsappMessage: body.whatsappText, order: body.data, receivedAt: new Date().toISOString() } }];"
+      }
+    },
+    {
+      "id": "gmail-alert",
+      "name": "Owner Gmail Alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        800,
+        300
+      ],
+      "parameters": {
+        "resource": "message",
+        "operation": "send",
+        "sendTo": "orders@korastudio.co.ke",
+        "subject": "=Kora Studio {{ $json.event }} — {{ $json.code }}",
+        "message": "={{ $json.orderSummary }}\\n\\n{{ $json.whatsappMessage }}",
+        "options": {}
+      }
+    }
+  ],
+  "connections": {
+    "Kora Studio Webhook": {
+      "main": [
+        [
+          {
+            "node": "Format Order & WhatsApp Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format Order & WhatsApp Summary": {
+      "main": [
+        [
+          {
+            "node": "Owner Gmail Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

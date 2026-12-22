@@ -1,0 +1,2 @@
+-- Kora Studio Nairobi store tables (already applied to meadowlay-farm project)
+-- See project notes; tables public.store_orders and public.store_products.
