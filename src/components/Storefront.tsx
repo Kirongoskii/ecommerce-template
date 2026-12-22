@@ -524,7 +524,9 @@ function CustomEdition() {
             <span className="h-2.5 w-2.5 rounded-full" style={{ background: current.hex, boxShadow: "0 0 0 1px rgba(248,246,241,.4)" }} />
             <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#F8F6F1]/70">{current.name}</span>
           </div>
-          <ProductViewerLoader colorway={cw} />
+          <div className="absolute inset-x-0 top-0 bottom-12 md:bottom-0 lg:bottom-10">
+            <ProductViewerLoader colorway={cw} />
+          </div>
           <div className="pointer-events-none absolute inset-x-4 bottom-4 flex justify-between border-t border-[#F8F6F1]/14 pt-3 font-mono text-[9px] uppercase tracking-[0.22em] text-[#F8F6F1]/45 md:inset-x-6">
             <span>Full-grain leather</span>
             <span>Solid brass hardware</span>
