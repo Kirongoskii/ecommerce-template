@@ -26,6 +26,7 @@ import {
 import ProductViewerLoader from "./ProductViewerLoader";
 import { COLORWAYS } from "./ProductViewer3D";
 import AiStylist from "./AiStylist";
+import { MobileStickyCta } from "./MobileStickyCta";
 
 export interface BagLine {
   key: string;
@@ -133,6 +134,12 @@ export default function Storefront() {
       <Footer />
       <BagDrawer open={bagOpen} onClose={() => setBagOpen(false)} lines={lines} setLines={setLines} />
       <AiStylist open={stylistOpen} onClose={() => setStylistOpen(false)} />
+      <MobileStickyCta
+        hidden={bagOpen || stylistOpen}
+        label={lines.reduce((n, l) => n + l.qty, 0) > 0 ? `View bag (${lines.reduce((n, l) => n + l.qty, 0)})` : "Shop the collection"}
+        targetId="shop"
+        onAction={lines.reduce((n, l) => n + l.qty, 0) > 0 ? () => setBagOpen(true) : undefined}
+      />
       {toast && (
         <div className="fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 anim-rise">
           <div className="flex items-center gap-2 bg-[#111110] px-4 py-3 text-[#F8F6F1] shadow-xl">
@@ -595,8 +602,39 @@ function BagDrawer({
   const setQty = (key: string, d: number) =>
     setLines((prev) => prev.map((l) => (l.key === key ? { ...l, qty: l.qty + d } : l)).filter((l) => l.qty > 0));
 
+  const checkoutStep1Ref = useRef<HTMLDivElement>(null);
+
+  const validateCheckoutStep1 = (): boolean => {
+    const container = checkoutStep1Ref.current;
+    if (!container) return true;
+    const controls = Array.from(
+      container.querySelectorAll<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input, select, textarea")
+    );
+    for (const el of controls) {
+      if (!el.checkValidity()) {
+        el.reportValidity();
+        el.focus();
+        return false;
+      }
+    }
+    return true;
+  };
+
+  const advanceCheckoutStep = () => {
+    if (validateCheckoutStep1()) setCheckoutStep(2);
+  };
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (checkoutStep === 1) {
+      advanceCheckoutStep();
+      return;
+    }
+    if (!validateCheckoutStep1()) {
+      setCheckoutStep(1);
+      setTimeout(() => validateCheckoutStep1(), 0);
+      return;
+    }
     setError(null);
     setSubmitting(true);
     try {
@@ -630,24 +668,51 @@ function BagDrawer({
       <aside className="absolute right-0 top-0 flex h-full w-full max-w-[480px] flex-col bg-[#F8F6F1] shadow-2xl anim-drawer" role="dialog" aria-label="Shopping bag">
         <div className="flex h-14 items-center justify-between border-b border-[#111110] px-5">
           <span className="font-serif text-[22px]">{done ? "Order confirmed" : "Your bag"}</span>
-          <button onClick={() => { onClose(); if (done) setDone(null); }} aria-label="Close bag" className="flex h-9 w-9 items-center justify-center border border-[#111110]/20">
+          <button onClick={() => { onClose(); if (done) { setDone(null); setCheckoutStep(1); } }} aria-label="Close bag" className="flex h-9 w-9 cursor-pointer items-center justify-center border border-[#111110]/20 transition-transform active:scale-[0.96]">
             <X className="h-4 w-4" />
           </button>
         </div>
         {done ? (
           <div className="flex flex-1 flex-col items-start justify-center px-6 anim-rise">
-            <Package className="h-8 w-8 text-[#B8532A]" />
+            <div className="inline-flex items-center gap-2 bg-[#B8532A]/12 px-3 py-1.5 font-mono text-[12px] font-semibold text-[#B8532A]">
+              <Package className="h-4 w-4" />
+              Order confirmed
+            </div>
             <p className="mt-5 font-mono text-[13px] text-[#111110]/55 font-medium">Tracking code</p>
             <p className="font-mono text-[44px] leading-none tracking-tight">{done.code}</p>
             <p className="mt-4 text-[14px] leading-relaxed text-[#111110]/70">
-              Asante! We&apos;ve received your order of <span className="font-mono">{formatKsh(done.total)}</span> ({done.zone}). Our atelier will confirm on WhatsApp shortly.
+              Asante! Your order of <span className="font-mono font-medium text-[#111110]">{formatKsh(done.total)}</span> ({done.zone}) is in.
             </p>
-            <Link href={"/track?code=" + done.code} className="mt-6 inline-flex h-12 items-center gap-2 bg-[#111110] px-6 font-mono text-[13px] text-[#F8F6F1] font-medium">
+            <div className="mt-5 w-full border border-[#111110]/12 bg-white p-4 text-[13px] leading-relaxed text-[#111110]/75">
+              <p className="font-semibold text-[#111110]">What happens next</p>
+              <ul className="mt-1.5 space-y-1">
+                <li>1. Our Nairobi atelier will confirm your order on WhatsApp shortly.</li>
+                <li>2. Use tracking code <strong className="font-mono text-[#111110]">{done.code}</strong> any time to check dispatch status.</li>
+              </ul>
+            </div>
+            <Link href={"/track?code=" + done.code} className="mt-6 inline-flex h-12 items-center gap-2 bg-[#111110] px-6 font-mono text-[13px] font-medium text-[#F8F6F1] transition-all hover:bg-[#B8532A] active:scale-[0.98]">
               Track this order <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
         ) : (
-          <form onSubmit={submit} className="flex flex-1 flex-col overflow-y-auto">
+          <form
+            onSubmit={submit}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && checkoutStep === 1 && (e.target as HTMLElement).tagName !== "TEXTAREA" && (e.target as HTMLElement).tagName !== "BUTTON") {
+                e.preventDefault();
+                advanceCheckoutStep();
+              }
+            }}
+            onInvalidCapture={(e) => {
+              if (checkoutStep === 2 && checkoutStep1Ref.current?.contains(e.target as Node)) {
+                e.preventDefault();
+                const target = e.target as HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+                setCheckoutStep(1);
+                setTimeout(() => { target.reportValidity(); target.focus(); }, 0);
+              }
+            }}
+            className="flex flex-1 flex-col overflow-y-auto"
+          >
             <div className="px-5">
               {lines.length === 0 && (
                 <p className="py-10 text-center text-[14px] text-[#111110]/60">Your bag is empty. Explore the collection to add pieces.</p>
@@ -678,13 +743,12 @@ function BagDrawer({
                 <div>
                   <div className="flex items-center justify-between text-[12px] font-medium text-[#111110]/65">
                     <span>Step {checkoutStep} of 2 · {checkoutStep === 1 ? "Delivery & details" : "Payment & confirm"}</span>
-                    <span className="font-mono text-[#B8532A]">{checkoutStep === 1 ? "45%" : "85%"}</span>
                   </div>
-                  <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#111110]/10" role="progressbar" aria-valuenow={checkoutStep === 1 ? 45 : 85} aria-valuemin={0} aria-valuemax={100}>
-                    <div className="h-full bg-[#B8532A] transition-all duration-300" style={{ width: checkoutStep === 1 ? "45%" : "85%" }} />
+                  <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#111110]/10" role="progressbar" aria-valuenow={checkoutStep} aria-valuemin={1} aria-valuemax={2} aria-valuetext={`Step ${checkoutStep} of 2`}>
+                    <div className="h-full bg-[#B8532A] transition-all duration-300" style={{ width: checkoutStep === 1 ? "35%" : "80%" }} />
                   </div>
                 </div>
-                <div className={checkoutStep === 1 ? "space-y-5" : "hidden"}>
+                <div ref={checkoutStep1Ref} className={checkoutStep === 1 ? "space-y-5" : "hidden"}>
                 <div>
                   <div className="font-mono text-[13px] text-[#111110]/55 font-medium">Delivery</div>
                   <div className="mt-2 space-y-1.5">
@@ -716,7 +780,7 @@ function BagDrawer({
                     <input required placeholder="Delivery address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} className="col-span-2 h-11 border border-[#111110]/20 bg-white px-3 outline-none focus:border-[#111110]" />
                   )}
                 </div>
-                <button type="button" onClick={() => setCheckoutStep(2)} data-step-next className="flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#111110] py-3.5 text-[14px] font-semibold text-[#F8F6F1] transition-all hover:bg-[#B8532A] active:scale-[0.98] cursor-pointer">
+                <button type="button" onClick={advanceCheckoutStep} data-step-next className="flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#111110] py-3.5 text-[14px] font-semibold text-[#F8F6F1] transition-all hover:bg-[#B8532A] active:scale-[0.98] cursor-pointer">
                   Continue to payment <ArrowRight className="h-4 w-4" />
                 </button>
                 </div>
