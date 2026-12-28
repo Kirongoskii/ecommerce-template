@@ -581,6 +581,7 @@ function BagDrawer({
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<{ code: string; total: number; zone: string } | null>(null);
+  const checkoutStep1Ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -601,8 +602,6 @@ function BagDrawer({
 
   const setQty = (key: string, d: number) =>
     setLines((prev) => prev.map((l) => (l.key === key ? { ...l, qty: l.qty + d } : l)).filter((l) => l.qty > 0));
-
-  const checkoutStep1Ref = useRef<HTMLDivElement>(null);
 
   const validateCheckoutStep1 = (): boolean => {
     const container = checkoutStep1Ref.current;
