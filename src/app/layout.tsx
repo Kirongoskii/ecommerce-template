@@ -17,7 +17,7 @@ const inter = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Kora Studio Nairobi — Handcrafted Leather, Ceramics & Woven Objects",
+  title: "Handmade leather goods & ceramics in Nairobi | Kora Studio",
   description:
     "Contemporary Kenyan craft. Full-grain leather bags, architectural stoneware, handwoven throws and walnut desk objects from our Westgate & Lavington Atelier, Nairobi. Order with M-Pesa and track delivery across Kenya.",
   openGraph: {

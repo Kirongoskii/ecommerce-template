@@ -216,49 +216,34 @@ function Header({ scrolled }: { scrolled: boolean }) {
 
 function Hero() {
   return (
-    <section className="relative flex min-h-[100svh] flex-col border-b border-[#111110]/12 pt-14 md:pt-16 lg:h-[100svh]">
-      <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-[1.02fr_0.98fr]">
-        <div className="order-2 flex flex-col justify-between px-4 pb-4 pt-4 md:px-8 lg:order-1 lg:border-r lg:border-[#111110]/12 lg:py-7">
-          <div className="flex flex-1 flex-col justify-center py-3 lg:py-2">
-            <h1 className="font-serif text-[clamp(40px,11.5vw,60px)] leading-[1.02] tracking-[-0.025em] lg:text-[clamp(44px,5.4vw,80px)]">
-              <span className="block anim-rise" style={{ animationDelay: "80ms" }}>Handmade in Nairobi,</span>
-              <span className="block anim-rise" style={{ animationDelay: "200ms" }}>made to last.</span>
-            </h1>
-            <p className="mt-4 max-w-[440px] text-[14px] leading-relaxed text-[#111110]/70 anim-rise md:text-[15px]" style={{ animationDelay: "460ms" }}>
-              Full-grain Kenyan leather, wheel-thrown stoneware and handwoven textiles from our Westgate &amp; Lavington atelier. Small batches, numbered pieces, delivered across Kenya.
-            </p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 anim-rise" style={{ animationDelay: "560ms" }}>
-              <a href="#shop" className="group inline-flex h-11 items-center gap-3 bg-[#111110] px-5 md:h-12 md:px-6 font-mono text-[13px] text-[#F8F6F1] transition hover:bg-[#B8532A] font-medium">
-                Shop the collection <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
-              </a>
-              <a href="#custom" className="border-b border-[#111110]/40 pb-0.5 text-[14px] font-medium transition hover:border-[#B8532A] hover:text-[#B8532A]">
-                Customise a piece
-              </a>
-            </div>
-          </div>
-          <div className="anim-rise" style={{ animationDelay: "680ms" }}>
-            <div className="h-px w-full origin-left bg-[#111110]/15 anim-line" />
-            <div className="grid grid-cols-4">
-              {CATEGORIES.map((c, i) => (
-                <a
-                  key={c}
-                  href={"#shop"}
-                  onClick={() => window.dispatchEvent(new CustomEvent("kora-filter", { detail: c }))}
-                  className={"group flex flex-col gap-1 py-3 " + (i > 0 ? "border-l border-[#111110]/12 pl-3" : "")}
-                >
-                  <span className="text-[12px] font-medium leading-tight transition group-hover:text-[#B8532A] md:text-[14px]">{c}</span>
-                </a>
-              ))}
-            </div>
-          </div>
-        </div>
-        <div className="relative order-1 h-[36svh] min-h-[240px] overflow-hidden bg-[#E9E2D6] lg:order-2 lg:h-auto">
-          <div className="absolute inset-0 anim-clip">
-            <img src="/images/hero-lookbook.webp" alt="Cognac full-grain leather weekender bag on a travertine plinth" className="h-full w-full object-cover anim-kenburns" />
-          </div>
-          <div className="absolute left-4 top-4 bg-[#F8F6F1] px-3 py-2 anim-rise md:left-6 md:top-6" style={{ animationDelay: "700ms" }}>
-            <div className="font-serif text-[15px] leading-tight">Rift Weekender</div>
-            <div className="font-mono text-[11px]">{formatKsh(24500)}</div>
+    <section className="relative flex min-h-[92svh] items-end overflow-hidden border-b border-[#111110]/12 bg-[#E9E2D6] pt-16">
+      <div className="absolute inset-0">
+        <img
+          src="/images/hero-lookbook.webp"
+          alt="Cognac full-grain leather weekender bag on a travertine plinth at Kora Studio Nairobi"
+          className="h-full w-full object-cover object-[65%_45%]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#111110]/65 via-[#111110]/15 to-transparent" />
+      </div>
+
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-10 pt-24 md:px-10 md:pb-14">
+        <div className="max-w-xl bg-[#F8F6F1]/96 p-7 shadow-xl backdrop-blur-sm md:p-10">
+          <p className="text-[13px] font-medium text-[#B8532A]">
+            Westgate &amp; Lavington Workshop · Nairobi
+          </p>
+          <h1 className="mt-2 font-serif text-[clamp(30px,4vw,50px)] leading-[1.08] tracking-[-0.02em] text-[#111110]">
+            Kenyan leather bags, stoneware and textiles made in small batches.
+          </h1>
+          <p className="mt-3.5 text-[14.5px] leading-relaxed text-[#111110]/75 md:text-[15.5px]">
+            Every piece is cut, thrown or woven in Nairobi and delivered across Kenya with M-Pesa checkout.
+          </p>
+          <div className="mt-6">
+            <a
+              href="#shop"
+              className="group inline-flex h-12 items-center gap-3 bg-[#111110] px-7 text-[14px] font-medium text-[#F8F6F1] transition hover:bg-[#B8532A]"
+            >
+              Shop the collection <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+            </a>
           </div>
         </div>
       </div>

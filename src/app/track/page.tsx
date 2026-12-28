@@ -125,7 +125,7 @@ function Tracker() {
               </button>
             ))}
           </div>
-          {error && <p className="mt-5 border-l-2 border-[#B8532A] pl-3 text-[14px] text-[#B8532A]">{error}</p>}
+          {error && <p className="mt-5 border border-[#B8532A]/40 bg-[#B8532A]/5 px-4 py-2.5 text-[14px] text-[#B8532A]">{error}</p>}
         </section>
 
         <section className="px-4 py-10 md:px-8 lg:py-14">
@@ -152,7 +152,7 @@ function Tracker() {
                 <div className="text-right">
                   <div className="font-mono text-[13px] text-[#111110]/55 font-medium">For {order.customer_name.split(" ")[0]}</div>
                   <div className={"mt-1 inline-flex items-center gap-2 px-3 py-1.5 font-mono text-[13px] text-white font-medium " + (cancelled ? "bg-[#111110]" : "bg-[#B8532A]")}>
-                    {!cancelled && order.status !== "Delivered" && <span className="h-1.5 w-1.5 rounded-full bg-white anim-pulse" />}
+                    
                     {cancelled ? "Cancelled" : STEPS[stepIdx]?.label}
                   </div>
                 </div>
