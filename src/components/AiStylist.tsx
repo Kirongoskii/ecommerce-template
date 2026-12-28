@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { X, ArrowUp, Plus, Sparkles } from "lucide-react";
+import { X, ArrowUp, Plus } from "lucide-react";
 import { PRODUCTS, formatKsh } from "@/data/catalog";
 import { useBag } from "./Storefront";
 
@@ -58,11 +58,10 @@ export default function AiStylist({ open, onClose }: { open: boolean; onClose: (
   return (
     <div className="fixed inset-0 z-[85]">
       <div className="absolute inset-0 bg-[#111110]/55 anim-fade" onClick={onClose} />
-      <aside className="absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col bg-[#F8F6F1] shadow-2xl anim-drawer" role="dialog" aria-label="AI Shopping Stylist">
+      <aside className="absolute right-0 top-0 flex h-full w-full max-w-[440px] flex-col bg-[#F8F6F1] shadow-2xl anim-drawer" role="dialog" aria-label="Ask Kora">
         <div className="flex h-14 items-center justify-between border-b border-[#111110] bg-[#111110] px-5 text-[#F8F6F1]">
           <span className="flex items-center gap-2">
-            <Sparkles className="h-4 w-4 text-[#E29A6E]" />
-            <span className="font-serif text-[20px]">AI Shopping Stylist</span>
+            <span className="font-serif text-[20px]">Ask Kora</span>
           </span>
           <button onClick={onClose} aria-label="Close stylist" className="flex h-9 w-9 items-center justify-center border border-[#F8F6F1]/25">
             <X className="h-4 w-4" />
@@ -72,7 +71,7 @@ export default function AiStylist({ open, onClose }: { open: boolean; onClose: (
           {msgs.map((m, i) => (
             <div key={i} className={m.role === "user" ? "flex justify-end" : ""}>
               <div className={m.role === "user" ? "max-w-[85%] bg-[#111110] px-4 py-3 text-[13.5px] text-[#F8F6F1]" : "max-w-[92%]"}>
-                {m.role === "stylist" && <div className="mb-1 font-mono text-[9px] uppercase tracking-[0.22em] text-[#B8532A]">Kora Stylist</div>}
+                {m.role === "stylist" && <div className="mb-1 font-mono text-[13px] text-[#B8532A] font-medium">Kora</div>}
                 <p className={m.role === "stylist" ? "text-[14px] leading-relaxed" : ""}>{m.text}</p>
                 {m.recs && m.recs.length > 0 && (
                   <div className="mt-3 space-y-2">
@@ -88,7 +87,7 @@ export default function AiStylist({ open, onClose }: { open: boolean; onClose: (
                           </div>
                           <button
                             onClick={() => add({ sku: p.sku, name: p.name, priceKsh: p.priceKsh, edition: p.editions[0].name, image: p.image })}
-                            className="flex h-8 items-center gap-1 bg-[#111110] px-2.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#F8F6F1] hover:bg-[#B8532A]"
+                            className="flex h-8 items-center gap-1 bg-[#111110] px-2.5 font-mono text-[13px] text-[#F8F6F1] hover:bg-[#B8532A] font-medium"
                           >
                             <Plus className="h-3 w-3" /> Add
                           </button>
@@ -100,13 +99,13 @@ export default function AiStylist({ open, onClose }: { open: boolean; onClose: (
               </div>
             </div>
           ))}
-          {busy && <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#111110]/50 anim-pulse">Stylist is curating…</div>}
+          {busy && <div className="font-mono text-[13px] text-[#111110]/50 anim-pulse font-medium">Finding pieces for you…</div>}
           <div ref={endRef} />
         </div>
         <div className="border-t border-[#111110]/12 px-5 py-3">
           <div className="no-scrollbar mb-2 flex gap-1.5 overflow-x-auto">
             {SUGGESTIONS.map((s) => (
-              <button key={s} onClick={() => send(s)} className="h-8 shrink-0 border border-[#111110]/20 px-2.5 font-mono text-[9px] uppercase tracking-[0.12em] hover:border-[#111110]">
+              <button key={s} onClick={() => send(s)} className="h-8 shrink-0 border border-[#111110]/20 px-2.5 font-mono text-[13px] hover:border-[#111110] font-medium">
                 {s}
               </button>
             ))}

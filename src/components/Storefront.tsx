@@ -9,7 +9,6 @@ import {
   Minus,
   ArrowRight,
   ArrowUpRight,
-  Sparkles,
   Check,
   Package,
 } from "lucide-react";
@@ -74,7 +73,7 @@ export function Logo({ dark = false }: { dark?: boolean }) {
   return (
     <span className="flex items-baseline gap-1.5 sm:gap-2">
       <span className={"font-serif text-[22px] leading-none tracking-[-0.01em] " + (dark ? "text-[#F8F6F1]" : "text-[#111110]")}>Kora</span>
-      <span className={"whitespace-nowrap font-mono text-[8px] uppercase tracking-[0.22em] sm:text-[9px] sm:tracking-[0.32em] " + (dark ? "text-[#F8F6F1]/60" : "text-[#111110]/55")}>Studio · Nairobi</span>
+      <span className={"whitespace-nowrap text-[12px] sm:text-[13px] " + (dark ? "text-[#F8F6F1]/60" : "text-[#111110]/55")}>Studio Nairobi</span>
     </span>
   );
 }
@@ -127,7 +126,6 @@ export default function Storefront() {
       <Header scrolled={scrolled} />
       <main>
         <Hero />
-        <Marquee />
         <Catalog />
         <CustomEdition />
         <Atelier />
@@ -139,8 +137,8 @@ export default function Storefront() {
         <div className="fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 anim-rise">
           <div className="flex items-center gap-2 bg-[#111110] px-4 py-3 text-[#F8F6F1] shadow-xl">
             <Check className="h-3.5 w-3.5 text-[#E29A6E]" />
-            <span className="font-mono text-[11px] uppercase tracking-[0.14em]">{toast}</span>
-            <button onClick={() => setBagOpen(true)} className="ml-2 border-b border-[#E29A6E] font-mono text-[11px] uppercase tracking-[0.14em] text-[#E29A6E]">
+            <span className="font-mono text-[13px] font-medium ">{toast}</span>
+            <button onClick={() => setBagOpen(true)} className="ml-2 border-b border-[#E29A6E] font-mono text-[13px] text-[#E29A6E] font-medium">
               View bag
             </button>
           </div>
@@ -168,33 +166,26 @@ function Header({ scrolled }: { scrolled: boolean }) {
         <nav className="hidden items-center gap-7 md:flex">
           {[
             ["Shop", "/#shop"],
-            ["Custom Edition", "/#custom"],
-            ["Atelier", "/#atelier"],
-            ["Track Order", "/track"],
+            ["Custom pieces", "/#custom"],
+            ["Our studio", "/#atelier"],
+            ["Track order", "/track"],
           ].map(([l, h]) => (
-            <a key={l} href={h} className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#111110]/75 transition hover:text-[#B8532A]">
+            <a key={l} href={h} className="text-[14px] font-medium text-[#111110]/75 transition hover:text-[#B8532A]">
               {l}
             </a>
           ))}
-          <button onClick={openStylist} className="flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-[#B8532A] transition hover:text-[#111110]">
-            <Sparkles className="h-3 w-3" /> AI Stylist
+          <button onClick={openStylist} className="text-[14px] font-medium text-[#B8532A] transition hover:text-[#111110]">
+            Ask us
           </button>
         </nav>
         <div className="flex items-center gap-2">
-          <button
-            onClick={openStylist}
-            className="flex h-9 items-center gap-1.5 border border-[#111110]/20 px-2.5 font-mono text-[10px] uppercase tracking-[0.18em] md:hidden"
-            aria-label="Open AI Shopping Stylist"
-          >
-            <Sparkles className="h-3 w-3 text-[#B8532A]" /> Stylist
-          </button>
           <button
             onClick={openBag}
             className="flex h-9 items-center gap-2 bg-[#111110] px-3 text-[#F8F6F1] transition hover:bg-[#B8532A]"
             aria-label={"Open shopping bag, " + count + " items"}
           >
             <ShoppingBag className="h-3.5 w-3.5" />
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.2em] sm:inline">Bag</span>
+            <span className="hidden font-mono text-[13px] sm:inline font-medium">Bag</span>
             <span className="min-w-[18px] bg-[#B8532A] px-1 text-center font-mono text-[10px] leading-[18px] text-white">{count}</span>
           </button>
           <button onClick={() => setMenu((m) => !m)} className="flex h-9 w-9 items-center justify-center border border-[#111110]/20 md:hidden" aria-label="Menu">
@@ -206,14 +197,17 @@ function Header({ scrolled }: { scrolled: boolean }) {
         <div className="border-t border-[#111110]/10 bg-[#F8F6F1] px-4 pb-4 md:hidden anim-fade">
           {[
             ["Shop the collection", "/#shop"],
-            ["Custom Edition 3D", "/#custom"],
-            ["The Atelier", "/#atelier"],
-            ["Track Order", "/track"],
+            ["Custom pieces", "/#custom"],
+            ["Our studio", "/#atelier"],
+            ["Track order", "/track"],
           ].map(([l, h]) => (
             <a key={l} href={h} onClick={() => setMenu(false)} className="flex items-center justify-between border-b border-[#111110]/10 py-3 font-serif text-xl">
               {l} <ArrowUpRight className="h-4 w-4" />
             </a>
           ))}
+          <button onClick={() => { setMenu(false); openStylist(); }} className="flex w-full items-center justify-between py-3 text-left font-serif text-xl text-[#B8532A]">
+            Ask us a question <ArrowUpRight className="h-4 w-4" />
+          </button>
         </div>
       )}
     </header>
@@ -225,25 +219,20 @@ function Hero() {
     <section className="relative flex min-h-[100svh] flex-col border-b border-[#111110]/12 pt-14 md:pt-16 lg:h-[100svh]">
       <div className="mx-auto grid w-full max-w-[1440px] flex-1 grid-cols-1 lg:grid-cols-[1.02fr_0.98fr]">
         <div className="order-2 flex flex-col justify-between px-4 pb-4 pt-4 md:px-8 lg:order-1 lg:border-r lg:border-[#111110]/12 lg:py-7">
-          <div className="flex items-center justify-between anim-rise">
-            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#111110]/60">FW26 · Lookbook 03</span>
-            <span className="hidden font-mono text-[10px] uppercase tracking-[0.28em] text-[#111110]/60 sm:inline">Handcrafted in Nairobi</span>
-          </div>
-          <div className="py-3 lg:py-2">
-            <h1 className="font-serif text-[clamp(40px,11.5vw,60px)] leading-[0.92] tracking-[-0.025em] lg:text-[clamp(52px,6.6vw,96px)]">
-              <span className="block anim-rise" style={{ animationDelay: "80ms" }}>Objects made</span>
-              <span className="block anim-rise italic text-[#B8532A]" style={{ animationDelay: "200ms" }}>slowly,</span>
-              <span className="block anim-rise" style={{ animationDelay: "320ms" }}>by hand.</span>
+          <div className="flex flex-1 flex-col justify-center py-3 lg:py-2">
+            <h1 className="font-serif text-[clamp(40px,11.5vw,60px)] leading-[1.02] tracking-[-0.025em] lg:text-[clamp(44px,5.4vw,80px)]">
+              <span className="block anim-rise" style={{ animationDelay: "80ms" }}>Handmade in Nairobi,</span>
+              <span className="block anim-rise" style={{ animationDelay: "200ms" }}>made to last.</span>
             </h1>
             <p className="mt-4 max-w-[440px] text-[14px] leading-relaxed text-[#111110]/70 anim-rise md:text-[15px]" style={{ animationDelay: "460ms" }}>
               Full-grain Kenyan leather, wheel-thrown stoneware and handwoven textiles from our Westgate &amp; Lavington atelier. Small batches, numbered pieces, delivered across Kenya.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-2 anim-rise md:gap-3" style={{ animationDelay: "560ms" }}>
-              <a href="#shop" className="group inline-flex h-11 items-center gap-3 bg-[#111110] px-5 md:h-12 md:px-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F8F6F1] transition hover:bg-[#B8532A]">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 anim-rise" style={{ animationDelay: "560ms" }}>
+              <a href="#shop" className="group inline-flex h-11 items-center gap-3 bg-[#111110] px-5 md:h-12 md:px-6 font-mono text-[13px] text-[#F8F6F1] transition hover:bg-[#B8532A] font-medium">
                 Shop the collection <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-1" />
               </a>
-              <a href="#custom" className="inline-flex h-11 items-center gap-2 border border-[#111110] px-4 md:h-12 md:px-5 font-mono text-[11px] uppercase tracking-[0.2em] transition hover:bg-[#111110] hover:text-[#F8F6F1]">
-                Design in 3D
+              <a href="#custom" className="border-b border-[#111110]/40 pb-0.5 text-[14px] font-medium transition hover:border-[#B8532A] hover:text-[#B8532A]">
+                Customise a piece
               </a>
             </div>
           </div>
@@ -257,8 +246,7 @@ function Hero() {
                   onClick={() => window.dispatchEvent(new CustomEvent("kora-filter", { detail: c }))}
                   className={"group flex flex-col gap-1 py-3 " + (i > 0 ? "border-l border-[#111110]/12 pl-3" : "")}
                 >
-                  <span className="font-mono text-[9px] tracking-[0.2em] text-[#B8532A]">0{i + 1}</span>
-                  <span className="text-[11px] font-medium leading-tight transition group-hover:text-[#B8532A] md:text-[12.5px]">{c}</span>
+                  <span className="text-[12px] font-medium leading-tight transition group-hover:text-[#B8532A] md:text-[14px]">{c}</span>
                 </a>
               ))}
             </div>
@@ -269,37 +257,12 @@ function Hero() {
             <img src="/images/hero-lookbook.webp" alt="Cognac full-grain leather weekender bag on a travertine plinth" className="h-full w-full object-cover anim-kenburns" />
           </div>
           <div className="absolute left-4 top-4 bg-[#F8F6F1] px-3 py-2 anim-rise md:left-6 md:top-6" style={{ animationDelay: "700ms" }}>
-            <div className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#111110]/60">KRS-LTH-001</div>
             <div className="font-serif text-[15px] leading-tight">Rift Weekender</div>
             <div className="font-mono text-[11px]">{formatKsh(24500)}</div>
-          </div>
-          <div className="absolute bottom-0 right-0 flex items-center gap-3 bg-[#111110] px-4 py-3 text-[#F8F6F1] anim-rise md:px-6" style={{ animationDelay: "820ms" }}>
-            <span className="h-2 w-2 bg-[#B8532A]" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.22em]">Saddle Cognac · Edition 12 of 40</span>
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function Marquee() {
-  const items = ["Full-grain Kenyan leather", "M-Pesa checkout", "Nairobi same-day rider", "Handwoven textiles", "Free Lavington pickup", "Wheel-thrown stoneware", "Numbered editions"];
-  const row = [...items, ...items];
-  return (
-    <div className="overflow-hidden border-b border-[#111110]/12 bg-[#B8532A] py-3 text-[#F8F6F1]">
-      <div className="flex w-max anim-marquee">
-        {[0, 1].map((k) => (
-          <div key={k} className="flex shrink-0">
-            {row.map((t, i) => (
-              <span key={k + "-" + i} className="flex items-center gap-6 px-6 font-mono text-[11px] uppercase tracking-[0.26em]">
-                {t} <span className="h-1.5 w-1.5 rotate-45 bg-[#F8F6F1]" />
-              </span>
-            ))}
-          </div>
-        ))}
-      </div>
-    </div>
   );
 }
 
@@ -340,13 +303,12 @@ function Catalog() {
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
         <Reveal className="grid gap-6 border-b border-[#111110]/12 py-12 md:grid-cols-[1fr_auto] md:items-end md:py-16">
           <div>
-            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#B8532A]">The Collection · {String(PRODUCTS.length).padStart(2, "0")} pieces</span>
-            <h2 className="mt-3 font-serif text-[44px] leading-[0.95] tracking-[-0.02em] md:text-[76px]">
-              Shop <span className="italic">Kora</span>
+            <h2 className="font-serif text-[44px] leading-[0.95] tracking-[-0.02em] md:text-[76px]">
+              The collection
             </h2>
           </div>
           <p className="max-w-[360px] text-[14px] leading-relaxed text-[#111110]/65">
-            Every piece is cut, stitched, thrown or woven by hand in Nairobi. Live stock updates from the atelier floor.
+            Every piece is cut, stitched, thrown or woven by hand in Nairobi. Stock is updated as pieces sell.
           </p>
         </Reveal>
         <div className="sticky top-14 z-30 -mx-4 flex flex-col gap-3 border-b border-[#111110]/12 bg-[#F8F6F1]/95 px-4 py-3 backdrop-blur md:top-16 md:mx-0 md:flex-row md:items-center md:justify-between md:px-0">
@@ -356,7 +318,7 @@ function Catalog() {
                 key={c}
                 onClick={() => setCat(c)}
                 className={
-                  "h-9 shrink-0 border px-3.5 font-mono text-[10px] uppercase tracking-[0.18em] transition " +
+                  "h-9 shrink-0 border px-3.5 font-mono text-[13px] transition font-medium " +
                   (cat === c ? "border-[#111110] bg-[#111110] text-[#F8F6F1]" : "border-[#111110]/20 hover:border-[#111110]")
                 }
               >
@@ -364,9 +326,9 @@ function Catalog() {
               </button>
             ))}
           </div>
-          <label className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#111110]/60">
+          <label className="flex items-center gap-2 font-mono text-[13px] text-[#111110]/60 font-medium">
             Sort
-            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-9 border border-[#111110]/20 bg-transparent px-2 font-mono text-[10px] uppercase tracking-[0.14em] text-[#111110]">
+            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-9 border border-[#111110]/20 bg-transparent px-2 font-mono text-[13px] text-[#111110] font-medium">
               <option value="featured">Featured</option>
               <option value="asc">Price: Low–High</option>
               <option value="desc">Price: High–Low</option>
@@ -412,28 +374,24 @@ function ProductCard({
     <Reveal delay={(index % 4) * 90} className="group flex flex-col">
       <div className="relative aspect-[4/5] overflow-hidden bg-[#ECE7DD]">
         <img src={p.image} alt={p.name} className={"product-img h-full w-full object-cover " + (soldOut ? "grayscale" : "")} loading="lazy" />
-        <span className="absolute left-2 top-2 bg-[#F8F6F1]/95 px-1.5 py-1 font-mono text-[8px] uppercase tracking-[0.12em] md:left-2.5 md:top-2.5 md:px-2 md:text-[9px] md:tracking-[0.18em]">{p.sku}</span>
         {soldOut ? (
-          <span className="absolute bottom-2 left-2 bg-[#111110] px-2 py-1 font-mono text-[8px] md:bottom-auto md:left-auto md:right-2.5 md:top-2.5 md:text-[9px] uppercase tracking-[0.18em] text-[#F8F6F1]">Sold out</span>
+          <span className="absolute bottom-2 left-2 bg-[#111110] px-2 py-1 font-mono text-[13px] md:bottom-auto md:left-auto md:right-2.5 md:top-2.5 md:text-[13px] text-[#F8F6F1] font-medium">Sold out</span>
         ) : low ? (
-          <span className="absolute bottom-2 left-2 bg-[#B8532A] px-2 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-white md:bottom-auto md:left-auto md:right-2.5 md:top-2.5 md:text-[9px]">Only {stock!.qty} left</span>
-        ) : p.badge && p.badge !== "Low stock" ? (
-          <span className="absolute bottom-2 left-2 bg-[#B8532A] px-2 py-1 font-mono text-[8px] uppercase tracking-[0.18em] text-white md:bottom-auto md:left-auto md:right-2.5 md:top-2.5 md:text-[9px]">{p.badge}</span>
+          <span className="absolute bottom-2 left-2 bg-[#B8532A] px-2 py-1 font-mono text-[13px] text-white md:bottom-auto md:left-auto md:right-2.5 md:top-2.5 md:text-[13px] font-medium">Only {stock!.qty} left</span>
         ) : null}
         <button
           disabled={soldOut}
           onClick={() => onAdd(edition)}
-          className="absolute inset-x-0 bottom-0 hidden h-11 translate-y-full items-center justify-center gap-2 bg-[#111110] font-mono text-[10px] uppercase tracking-[0.2em] text-[#F8F6F1] transition duration-500 hover:bg-[#B8532A] group-hover:translate-y-0 disabled:bg-[#111110]/60 md:flex"
+          className="absolute inset-x-0 bottom-0 hidden h-11 translate-y-full items-center justify-center gap-2 bg-[#111110] font-mono text-[13px] text-[#F8F6F1] transition duration-500 hover:bg-[#B8532A] group-hover:translate-y-0 disabled:bg-[#111110]/60 md:flex font-medium"
         >
           <Plus className="h-3.5 w-3.5" /> {soldOut ? "Sold out" : "Add to bag"}
         </button>
       </div>
-      <div className="flex flex-1 flex-col border-t border-[#111110] pt-3">
+      <div className="flex flex-1 flex-col pt-3">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-serif text-[16px] leading-[1.15] md:text-[19px]">{p.name}</h3>
           <span className="shrink-0 font-mono text-[11px] md:text-[12px]">{formatKsh(p.priceKsh)}</span>
         </div>
-        <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.2em] text-[#111110]/50">{p.category}</p>
         <p className="mt-2 hidden text-[12.5px] leading-relaxed text-[#111110]/65 md:block">{p.blurb}</p>
         <div className="mt-3 flex items-center gap-1.5">
           {p.editions.map((e) => (
@@ -446,12 +404,12 @@ function ProductCard({
               style={{ background: e.hex }}
             />
           ))}
-          <span className="ml-1 truncate font-mono text-[9px] uppercase tracking-[0.14em] text-[#111110]/55">{edition}</span>
+          <span className="ml-1 truncate font-mono text-[13px] text-[#111110]/55 font-medium">{edition}</span>
         </div>
         <button
           disabled={soldOut}
           onClick={() => onAdd(edition)}
-          className="mt-3 flex h-10 items-center justify-center gap-1.5 border border-[#111110] font-mono text-[10px] uppercase tracking-[0.18em] transition hover:bg-[#111110] hover:text-[#F8F6F1] disabled:opacity-40 md:hidden"
+          className="mt-3 flex h-10 items-center justify-center gap-1.5 border border-[#111110] font-mono text-[13px] transition hover:bg-[#111110] hover:text-[#F8F6F1] disabled:opacity-40 md:hidden font-medium"
         >
           <Plus className="h-3 w-3" /> {soldOut ? "Sold out" : "Add"}
         </button>
@@ -469,18 +427,17 @@ function CustomEdition() {
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-[0.9fr_1.1fr]">
         <div className="flex flex-col justify-between border-b border-[#F8F6F1]/14 px-4 py-12 md:px-8 lg:border-b-0 lg:border-r lg:py-16">
           <Reveal>
-            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#E29A6E]">Custom Edition · 3D Studio</span>
-            <h2 className="mt-4 font-serif text-[42px] leading-[0.95] tracking-[-0.02em] md:text-[64px]">
-              Rift Valet <span className="italic">&amp;</span>
+            <h2 className="font-serif text-[42px] leading-[0.95] tracking-[-0.02em] md:text-[64px]">
+              Rift Valet &amp;
               <br />
               Travel Case
             </h2>
             <p className="mt-5 max-w-[420px] text-[14px] leading-relaxed text-[#F8F6F1]/65">
-              Drag to orbit the piece under studio light. Choose a leather finish and we hand-cut your edition to order at the Lavington atelier.
+              Choose a leather finish and we will hand-cut your piece to order at our Lavington studio.
             </p>
           </Reveal>
           <Reveal delay={120} className="mt-8">
-            <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F8F6F1]/55">Leather finish</div>
+            <div className="font-mono text-[13px] text-[#F8F6F1]/55 font-medium">Leather finish</div>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {COLORWAYS.map((c) => (
                 <button
@@ -493,44 +450,43 @@ function CustomEdition() {
                   aria-pressed={cw === c.id}
                 >
                   <span className="h-5 w-5 rounded-full border border-white/25" style={{ background: c.hex }} />
-                  <span className="font-mono text-[10px] uppercase tracking-[0.16em]">{c.name}</span>
+                  <span className="font-mono text-[13px] font-medium ">{c.name}</span>
                 </button>
               ))}
             </div>
             <div className="mt-6 flex items-end justify-between border-t border-[#F8F6F1]/14 pt-5">
               <div>
-                <div className="font-mono text-[9px] uppercase tracking-[0.22em] text-[#F8F6F1]/50">{CUSTOM_EDITION.sku} · {current.name}</div>
+                <div className="font-mono text-[13px] text-[#F8F6F1]/50 font-medium">{current.name}</div>
                 <div className="font-serif text-[30px] leading-none">{formatKsh(CUSTOM_EDITION.priceKsh)}</div>
               </div>
-              <div className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#F8F6F1]/50">Made to order · 5 days</div>
+              <div className="font-mono text-[13px] text-[#F8F6F1]/50 font-medium">Made to order · 5 days</div>
             </div>
             <button
               onClick={() => {
                 add({ sku: CUSTOM_EDITION.sku, name: CUSTOM_EDITION.name, priceKsh: CUSTOM_EDITION.priceKsh, edition: current.name, image: "/images/product-desk.webp" });
               }}
-              className="mt-5 flex h-13 w-full items-center justify-center gap-3 bg-[#B8532A] py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition hover:bg-[#F8F6F1] hover:text-[#111110]"
+              className="mt-5 flex h-13 w-full items-center justify-center gap-3 bg-[#B8532A] py-4 font-mono text-[13px] text-white transition hover:bg-[#F8F6F1] hover:text-[#111110] font-medium"
             >
-              <ShoppingBag className="h-4 w-4" /> Add Custom Edition to Bag ({formatKsh(CUSTOM_EDITION.priceKsh)})
+              <ShoppingBag className="h-4 w-4" /> Add to bag
             </button>
-            <button onClick={openBag} className="mt-3 w-full text-center font-mono text-[10px] uppercase tracking-[0.2em] text-[#F8F6F1]/60 underline-offset-4 hover:underline">
+            <button onClick={openBag} className="mt-3 w-full text-center font-mono text-[13px] text-[#F8F6F1]/60 underline-offset-4 hover:underline font-medium">
               View bag &amp; checkout
             </button>
           </Reveal>
         </div>
         <div className="relative h-[400px] md:h-[560px] lg:h-auto lg:min-h-[680px]">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,rgba(184,83,42,0.16),transparent_60%)]" />
-          <div className="absolute left-4 top-4 z-10 font-mono text-[9px] uppercase tracking-[0.24em] text-[#F8F6F1]/50 md:left-6 md:top-6">Drag to rotate · 360°</div>
+          <div className="absolute left-4 top-4 z-10 font-mono text-[13px] text-[#F8F6F1]/50 md:left-6 md:top-6 font-medium">Drag to rotate</div>
           <div className="absolute right-4 top-4 z-10 flex items-center gap-2 md:right-6 md:top-6">
             <span className="h-2.5 w-2.5 rounded-full" style={{ background: current.hex, boxShadow: "0 0 0 1px rgba(248,246,241,.4)" }} />
-            <span className="font-mono text-[9px] uppercase tracking-[0.24em] text-[#F8F6F1]/70">{current.name}</span>
+            <span className="font-mono text-[13px] text-[#F8F6F1]/70 font-medium">{current.name}</span>
           </div>
           <div className="absolute inset-x-0 top-0 bottom-12 md:bottom-0 lg:bottom-10">
             <ProductViewerLoader colorway={cw} />
           </div>
-          <div className="pointer-events-none absolute inset-x-4 bottom-4 flex justify-between border-t border-[#F8F6F1]/14 pt-3 font-mono text-[9px] uppercase tracking-[0.22em] text-[#F8F6F1]/45 md:inset-x-6">
+          <div className="pointer-events-none absolute inset-x-4 bottom-4 flex justify-between border-t border-[#F8F6F1]/14 pt-3 font-mono text-[13px] text-[#F8F6F1]/45 md:inset-x-6 font-medium">
             <span>Full-grain leather</span>
             <span>Solid brass hardware</span>
-            <span>Travertine plinth</span>
           </div>
         </div>
       </div>
@@ -547,9 +503,8 @@ function Atelier() {
         </Reveal>
         <div className="px-4 py-12 md:px-10 lg:col-span-7 lg:py-20">
           <Reveal>
-            <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#B8532A]">The Atelier</span>
-            <h2 className="mt-4 max-w-[640px] font-serif text-[36px] leading-[1.02] tracking-[-0.02em] md:text-[56px]">
-              Made in small batches by artisans in <span className="italic">Westgate &amp; Lavington</span>.
+            <h2 className="max-w-[640px] font-serif text-[36px] leading-[1.02] tracking-[-0.02em] md:text-[56px]">
+              Made in small batches by artisans in Westgate &amp; Lavington.
             </h2>
           </Reveal>
           <div className="mt-10 grid gap-px bg-[#111110]/12 sm:grid-cols-3">
@@ -559,8 +514,7 @@ function Atelier() {
               ["03", "Delivered", "Same-day Nairobi rider, G4S courier to Mombasa, Kisumu and Nakuru, or free pickup at our Lavington atelier."],
             ].map(([n, t, d], i) => (
               <Reveal key={n} delay={i * 100} className="bg-[#F8F6F1] p-5">
-                <div className="font-serif text-[40px] italic leading-none text-[#B8532A]">{n}</div>
-                <div className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em]">{t}</div>
+                <div className="font-serif text-[24px] leading-none text-[#B8532A]">{t}</div>
                 <p className="mt-2 text-[13px] leading-relaxed text-[#111110]/65">{d}</p>
               </Reveal>
             ))}
@@ -584,22 +538,22 @@ export function Footer() {
             </p>
           </div>
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F8F6F1]/45">Shop</div>
+            <div className="font-mono text-[13px] text-[#F8F6F1]/45 font-medium">Shop</div>
             <ul className="mt-4 space-y-2 text-[14px]">
               <li><a href="/#shop" className="hover:text-[#E29A6E]">Collection</a></li>
-              <li><a href="/#custom" className="hover:text-[#E29A6E]">Custom Edition 3D</a></li>
+              <li><a href="/#custom" className="hover:text-[#E29A6E]">Custom pieces</a></li>
               <li><Link href="/track" className="hover:text-[#E29A6E]">Track an order</Link></li>
               {bag && (
                 <li>
                   <button onClick={bag.openStylist} className="flex items-center gap-1.5 text-[#E29A6E] hover:text-[#F8F6F1]">
-                    <Sparkles className="h-3.5 w-3.5" /> AI Shopping Stylist
+                    Ask us a question
                   </button>
                 </li>
               )}
             </ul>
           </div>
           <div>
-            <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#F8F6F1]/45">Contact</div>
+            <div className="font-mono text-[13px] text-[#F8F6F1]/45 font-medium">Contact</div>
             <ul className="mt-4 space-y-2 font-mono text-[12px]">
               <li><a href={"https://wa.me/" + WHATSAPP} target="_blank" rel="noreferrer" className="hover:text-[#E29A6E]">WhatsApp +254 113 196 070</a></li>
               <li><a href="mailto:orders@korastudio.co.ke" className="hover:text-[#E29A6E]">orders@korastudio.co.ke</a></li>
@@ -607,10 +561,10 @@ export function Footer() {
             </ul>
           </div>
         </div>
-        <div className="flex flex-col gap-2 py-5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#F8F6F1]/45 sm:flex-row sm:justify-between">
+        <div className="flex flex-col gap-2 py-5 font-mono text-[13px] text-[#F8F6F1]/45 sm:flex-row sm:justify-between font-medium">
           <span>© 2026 Kora Studio Nairobi</span>
-          <span>Template by Origin Technologies</span>
-          <Link href="/admin" className="hover:text-[#F8F6F1]">Orders &amp; Inventory Desk</Link>
+          <span>Website by Origin Technologies</span>
+          <Link href="/admin" className="hover:text-[#F8F6F1]">Staff login</Link>
         </div>
       </div>
     </footer>
@@ -697,12 +651,12 @@ function BagDrawer({
         {done ? (
           <div className="flex flex-1 flex-col items-start justify-center px-6 anim-rise">
             <Package className="h-8 w-8 text-[#B8532A]" />
-            <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.24em] text-[#111110]/55">Tracking code</p>
+            <p className="mt-5 font-mono text-[13px] text-[#111110]/55 font-medium">Tracking code</p>
             <p className="font-mono text-[44px] leading-none tracking-tight">{done.code}</p>
             <p className="mt-4 text-[14px] leading-relaxed text-[#111110]/70">
               Asante! We&apos;ve received your order of <span className="font-mono">{formatKsh(done.total)}</span> ({done.zone}). Our atelier will confirm on WhatsApp shortly.
             </p>
-            <Link href={"/track?code=" + done.code} className="mt-6 inline-flex h-12 items-center gap-2 bg-[#111110] px-6 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F8F6F1]">
+            <Link href={"/track?code=" + done.code} className="mt-6 inline-flex h-12 items-center gap-2 bg-[#111110] px-6 font-mono text-[13px] text-[#F8F6F1] font-medium">
               Track this order <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -720,14 +674,14 @@ function BagDrawer({
                       <span className="font-serif text-[16px] leading-tight">{l.name}</span>
                       <span className="font-mono text-[12px]">{formatKsh(l.priceKsh * l.qty)}</span>
                     </div>
-                    <span className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-[#111110]/50">{l.sku}{l.edition ? " · " + l.edition : ""}</span>
+                    {l.edition && <span className="mt-0.5 text-[12px] text-[#111110]/55">{l.edition}</span>}
                     <div className="mt-auto flex items-center gap-3 pt-2">
                       <div className="flex items-center border border-[#111110]/25">
                         <button type="button" onClick={() => setQty(l.key, -1)} className="flex h-7 w-7 items-center justify-center" aria-label="Decrease quantity"><Minus className="h-3 w-3" /></button>
                         <span className="w-6 text-center font-mono text-[12px]">{l.qty}</span>
                         <button type="button" onClick={() => setQty(l.key, 1)} className="flex h-7 w-7 items-center justify-center" aria-label="Increase quantity"><Plus className="h-3 w-3" /></button>
                       </div>
-                      <button type="button" onClick={() => setLines((p) => p.filter((x) => x.key !== l.key))} className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#111110]/50 hover:text-[#B8532A]">Remove</button>
+                      <button type="button" onClick={() => setLines((p) => p.filter((x) => x.key !== l.key))} className="font-mono text-[13px] text-[#111110]/50 hover:text-[#B8532A] font-medium">Remove</button>
                     </div>
                   </div>
                 </div>
@@ -736,7 +690,7 @@ function BagDrawer({
             {lines.length > 0 && (
               <div className="space-y-5 px-5 py-5">
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#111110]/55">Delivery</div>
+                  <div className="font-mono text-[13px] text-[#111110]/55 font-medium">Delivery</div>
                   <div className="mt-2 space-y-1.5">
                     {DELIVERY_ZONES.map((z) => {
                       const f = deliveryFee(z.id, subtotal);
@@ -746,7 +700,7 @@ function BagDrawer({
                             <input type="radio" name="zone" checked={zone === z.id} onChange={() => setZone(z.id)} className="accent-[#B8532A]" />
                             <span>
                               <span className="block text-[13px]">{z.label}</span>
-                              <span className="block font-mono text-[9px] uppercase tracking-[0.14em] text-[#111110]/50">{z.eta}</span>
+                              <span className="block font-mono text-[13px] text-[#111110]/50 font-medium">{z.eta}</span>
                             </span>
                           </span>
                           <span className="font-mono text-[11px]">{f === 0 ? "Free" : formatKsh(f)}</span>
@@ -755,7 +709,7 @@ function BagDrawer({
                     })}
                   </div>
                   {zone === "nairobi" && subtotal < FREE_NAIROBI_THRESHOLD && (
-                    <p className="mt-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-[#B8532A]">Add {formatKsh(FREE_NAIROBI_THRESHOLD - subtotal)} for free Nairobi delivery</p>
+                    <p className="mt-1.5 font-mono text-[13px] text-[#B8532A] font-medium">Add {formatKsh(FREE_NAIROBI_THRESHOLD - subtotal)} for free Nairobi delivery</p>
                   )}
                 </div>
                 <div className="grid grid-cols-2 gap-2">
@@ -767,10 +721,10 @@ function BagDrawer({
                   )}
                 </div>
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#111110]/55">Payment</div>
+                  <div className="font-mono text-[13px] text-[#111110]/55 font-medium">Payment</div>
                   <div className="mt-2 grid grid-cols-3 gap-1.5">
                     {PAYMENT_METHODS.map((m) => (
-                      <button type="button" key={m} onClick={() => setPay(m)} className={"min-h-11 border px-2 py-1.5 font-mono text-[9px] uppercase leading-tight tracking-[0.1em] " + (pay === m ? "border-[#111110] bg-[#111110] text-[#F8F6F1]" : "border-[#111110]/20")}>
+                      <button type="button" key={m} onClick={() => setPay(m)} className={"min-h-11 border px-2 py-1.5 font-mono text-[13px] leading-tight font-medium " + (pay === m ? "border-[#111110] bg-[#111110] text-[#F8F6F1]" : "border-[#111110]/20")}>
                         {m}
                       </button>
                     ))}
@@ -782,7 +736,7 @@ function BagDrawer({
                   <div className="flex justify-between pt-1 font-serif text-[22px]"><span>Total</span><span className="font-mono text-[18px]">{formatKsh(total)}</span></div>
                 </div>
                 {error && <p className="text-[13px] text-[#B8532A]">{error}</p>}
-                <button disabled={submitting} className="flex h-13 w-full items-center justify-center gap-2 bg-[#B8532A] py-4 font-mono text-[11px] uppercase tracking-[0.2em] text-white transition hover:bg-[#111110] disabled:opacity-60">
+                <button disabled={submitting} className="flex h-13 w-full items-center justify-center gap-2 bg-[#B8532A] py-4 font-mono text-[13px] text-white transition hover:bg-[#111110] disabled:opacity-60 font-medium">
                   {submitting ? "Placing order…" : "Place order · " + formatKsh(total)}
                 </button>
               </div>

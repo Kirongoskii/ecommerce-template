@@ -78,16 +78,15 @@ function Tracker() {
       <header className="border-b border-[#111110]/12">
         <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 md:h-16 md:px-8">
           <Link href="/"><Logo /></Link>
-          <Link href="/#shop" className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] hover:text-[#B8532A]">
+          <Link href="/#shop" className="flex items-center gap-2 font-mono text-[13px] hover:text-[#B8532A] font-medium">
             <ArrowLeft className="h-3.5 w-3.5" /> Back to shop
           </Link>
         </div>
       </header>
       <main className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-[0.85fr_1.15fr]">
         <section className="border-b border-[#111110]/12 px-4 py-10 md:px-8 lg:min-h-[calc(100svh-64px)] lg:border-b-0 lg:border-r lg:py-14">
-          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#B8532A] anim-rise">Live Order Tracker</span>
-          <h1 className="mt-4 font-serif text-[46px] leading-[0.92] tracking-[-0.025em] anim-rise md:text-[72px]" style={{ animationDelay: "80ms" }}>
-            Where is <span className="italic">my order?</span>
+          <h1 className="font-serif text-[46px] leading-[0.92] tracking-[-0.025em] anim-rise md:text-[72px]" style={{ animationDelay: "80ms" }}>
+            Where is my order?
           </h1>
           <p className="mt-5 max-w-[400px] text-[14px] leading-relaxed text-[#111110]/65 anim-rise" style={{ animationDelay: "160ms" }}>
             Enter the tracking code from your confirmation (e.g. KRS-8421). Status updates live from the atelier desk.
@@ -105,14 +104,14 @@ function Tracker() {
               onChange={(e) => setCode(e.target.value.toUpperCase())}
               placeholder="KRS-8401"
               aria-label="Order tracking code"
-              className="h-13 min-w-0 flex-1 border border-[#111110] bg-white px-4 py-3.5 font-mono uppercase tracking-[0.12em] outline-none"
+              className="h-13 min-w-0 flex-1 border border-[#111110] bg-white px-4 py-3.5 font-mono outline-none font-medium"
             />
-            <button disabled={loading} className="flex h-auto items-center gap-2 bg-[#111110] px-5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#F8F6F1] hover:bg-[#B8532A] disabled:opacity-60">
+            <button disabled={loading} className="flex h-auto items-center gap-2 bg-[#111110] px-5 font-mono text-[13px] text-[#F8F6F1] hover:bg-[#B8532A] disabled:opacity-60 font-medium">
               <Search className="h-3.5 w-3.5" /> Track
             </button>
           </form>
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#111110]/50">Demo orders</span>
+            <span className="font-mono text-[13px] text-[#111110]/50 font-medium">Demo orders</span>
             {DEMO.map((d) => (
               <button
                 key={d}
@@ -135,24 +134,24 @@ function Tracker() {
               <div className="grid gap-px bg-[#111110]/12 sm:grid-cols-2">
                 {STEPS.map((s, i) => (
                   <div key={s.key} className="bg-[#F8F6F1] p-5">
-                    <div className="font-serif text-[44px] italic leading-none text-[#111110]/20">0{i + 1}</div>
-                    <div className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em]">{s.label}</div>
+                    <div className="font-serif text-[44px] leading-none text-[#111110]/20">0{i + 1}</div>
+                    <div className="mt-4 font-mono text-[13px] font-medium ">{s.label}</div>
                     <div className="mt-1 text-[13px] text-[#111110]/55">{s.note}</div>
                   </div>
                 ))}
               </div>
-              <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-[#111110]/45">Try a demo code to see live fulfilment</p>
+              <p className="mt-6 font-mono text-[13px] text-[#111110]/45 font-medium">Try a sample code to see how tracking works</p>
             </div>
           ) : (
             <div className="anim-rise" key={order.order_code + order.status}>
               <div className="flex flex-wrap items-end justify-between gap-3 border-b border-[#111110] pb-5">
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#111110]/55">Order</div>
+                  <div className="font-mono text-[13px] text-[#111110]/55 font-medium">Order</div>
                   <div className="font-mono text-[36px] leading-none tracking-tight md:text-[48px]">{order.order_code}</div>
                 </div>
                 <div className="text-right">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#111110]/55">For {order.customer_name.split(" ")[0]}</div>
-                  <div className={"mt-1 inline-flex items-center gap-2 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-white " + (cancelled ? "bg-[#111110]" : "bg-[#B8532A]")}>
+                  <div className="font-mono text-[13px] text-[#111110]/55 font-medium">For {order.customer_name.split(" ")[0]}</div>
+                  <div className={"mt-1 inline-flex items-center gap-2 px-3 py-1.5 font-mono text-[13px] text-white font-medium " + (cancelled ? "bg-[#111110]" : "bg-[#B8532A]")}>
                     {!cancelled && order.status !== "Delivered" && <span className="h-1.5 w-1.5 rounded-full bg-white anim-pulse" />}
                     {cancelled ? "Cancelled" : STEPS[stepIdx]?.label}
                   </div>
@@ -185,7 +184,7 @@ function Tracker() {
                         </div>
                         <div>
                           <div className={"font-serif text-[18px] leading-tight " + (done ? "" : "text-[#111110]/40")}>{s.label}</div>
-                          <div className="mt-1 font-mono text-[9px] uppercase tracking-[0.14em] text-[#111110]/50">{s.note}</div>
+                          <div className="mt-1 font-mono text-[13px] text-[#111110]/50 font-medium">{s.note}</div>
                         </div>
                       </li>
                     );
@@ -195,13 +194,13 @@ function Tracker() {
 
               <div className="mt-8 grid gap-6 border-t border-[#111110]/12 pt-6 md:grid-cols-[1.3fr_1fr]">
                 <div>
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-[#111110]/55">Items</div>
+                  <div className="font-mono text-[13px] text-[#111110]/55 font-medium">Items</div>
                   <ul className="mt-3 divide-y divide-[#111110]/10 border-y border-[#111110]/10">
                     {order.items.map((it, i) => (
                       <li key={i} className="flex items-center justify-between gap-3 py-3">
                         <div>
                           <div className="font-serif text-[16px]">{it.name}</div>
-                          <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#111110]/50">{it.sku}{it.edition ? " · " + it.edition : ""} · ×{it.qty}</div>
+                          <div className="font-mono text-[13px] text-[#111110]/50 font-medium">{it.edition ? it.edition + " · " : ""}×{it.qty}</div>
                         </div>
                         <span className="font-mono text-[12px]">{formatKsh(it.priceKsh * it.qty)}</span>
                       </li>
@@ -217,8 +216,8 @@ function Tracker() {
                   <div className="flex justify-between gap-3 border-t border-[#111110] pt-2 text-[15px]"><dt>Total</dt><dd>{formatKsh(order.total_ksh)}</dd></div>
                 </dl>
               </div>
-              <div className="mt-6 flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.2em] text-[#111110]/45">
-                <RefreshCw className="h-3 w-3" /> Live · refreshes every 8s{updatedAt ? " · updated " + updatedAt.toLocaleTimeString("en-KE", { timeZone: "Africa/Nairobi" }) : ""}
+              <div className="mt-6 flex items-center gap-2 font-mono text-[13px] text-[#111110]/45 font-medium">
+                <RefreshCw className="h-3 w-3" /> Updates automatically{updatedAt ? " · updated " + updatedAt.toLocaleTimeString("en-KE", { timeZone: "Africa/Nairobi" }) : ""}
               </div>
             </div>
           )}

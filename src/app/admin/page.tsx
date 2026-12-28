@@ -130,15 +130,15 @@ export default function AdminPage() {
               <ArrowLeft className="h-4 w-4" />
             </Link>
             <div>
-              <div className="font-mono text-[9px] uppercase tracking-[0.26em] text-[#E29A6E]">Kora Studio Nairobi · Atelier Desk</div>
+              <div className="font-mono text-[13px] text-[#E29A6E] font-medium">Kora Studio Nairobi · Atelier Desk</div>
               <h1 className="font-serif text-[24px] leading-tight md:text-[30px]">Orders &amp; Inventory</h1>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <Link href="/track" className="flex h-9 items-center gap-1.5 border border-[#F8F6F1]/25 px-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+            <Link href="/track" className="flex h-9 items-center gap-1.5 border border-[#F8F6F1]/25 px-3 font-mono text-[13px] font-medium ">
               Tracker <ExternalLink className="h-3 w-3" />
             </Link>
-            <button onClick={load} className="flex h-9 items-center gap-1.5 border border-[#F8F6F1]/25 px-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+            <button onClick={load} className="flex h-9 items-center gap-1.5 border border-[#F8F6F1]/25 px-3 font-mono text-[13px] font-medium ">
               <RefreshCw className={"h-3 w-3 " + (loading ? "animate-spin" : "")} /> Refresh
             </button>
             <button
@@ -147,7 +147,7 @@ export default function AdminPage() {
                   ? downloadCsv("kora-orders.csv", visibleOrders.map((o) => ({ code: o.order_code, customer: o.customer_name, phone: o.phone, zone: o.delivery_zone, items: o.items, total_ksh: o.total_ksh, payment: o.payment_method, status: o.status, created_at: o.created_at })))
                   : downloadCsv("kora-inventory.csv", visibleProducts.map((p) => ({ sku: p.sku, name: p.name, category: p.category, price_ksh: p.price_ksh, stock_qty: p.stock_qty, active: p.active })))
               }
-              className="flex h-9 items-center gap-1.5 bg-[#B8532A] px-3 font-mono text-[10px] uppercase tracking-[0.18em]"
+              className="flex h-9 items-center gap-1.5 bg-[#B8532A] px-3 font-mono text-[13px] font-medium "
             >
               <Download className="h-3 w-3" /> CSV
             </button>
@@ -165,7 +165,7 @@ export default function AdminPage() {
           ].map((k) => (
             <div key={k.l} className="bg-[#F8F6F1] p-4 md:p-5">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-[9px] uppercase tracking-[0.2em] text-[#111110]/55">{k.l}</span>
+                <span className="font-mono text-[13px] text-[#111110]/55 font-medium">{k.l}</span>
                 <k.i className="h-3.5 w-3.5 text-[#B8532A]" />
               </div>
               <div className="mt-2 truncate font-serif text-[26px] leading-none md:text-[36px]">{k.v}</div>
@@ -176,7 +176,7 @@ export default function AdminPage() {
         <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex border border-[#111110]">
             {(["orders", "inventory"] as const).map((t) => (
-              <button key={t} onClick={() => { setTab(t); setSearch(""); }} className={"h-10 px-5 font-mono text-[10px] uppercase tracking-[0.2em] " + (tab === t ? "bg-[#111110] text-[#F8F6F1]" : "")}>
+              <button key={t} onClick={() => { setTab(t); setSearch(""); }} className={"h-10 px-5 font-mono text-[13px] font-medium " + (tab === t ? "bg-[#111110] text-[#F8F6F1]" : "")}>
                 {t === "orders" ? "Orders (" + orders.length + ")" : "Inventory (" + products.length + ")"}
               </button>
             ))}
@@ -200,7 +200,7 @@ export default function AdminPage() {
           <>
             <div className="mt-4 hidden overflow-x-auto border border-[#111110]/12 md:block">
               <table className="w-full text-left text-[13px]">
-                <thead className="bg-[#111110] font-mono text-[9px] uppercase tracking-[0.2em] text-[#F8F6F1]/80">
+                <thead className="bg-[#111110] font-mono text-[13px] text-[#F8F6F1]/80 font-medium">
                   <tr>
                     <th className="px-4 py-3">Code</th>
                     <th className="px-4 py-3">Customer</th>
@@ -237,7 +237,7 @@ export default function AdminPage() {
                           value={o.status}
                           disabled={busyId === o.id}
                           onChange={(e) => setStatus(o, e.target.value as StoreOrderStatus)}
-                          className={"h-8 px-2 font-mono text-[10px] uppercase tracking-[0.12em] " + STATUS_STYLE[o.status]}
+                          className={"h-8 px-2 font-mono text-[13px] font-medium " + STATUS_STYLE[o.status]}
                         >
                           {STATUSES.map((s) => (
                             <option key={s} value={s} className="bg-white text-[#111110]">{s}</option>
@@ -246,7 +246,7 @@ export default function AdminPage() {
                       </td>
                       <td className="px-4 py-3">
                         {NEXT[o.status] ? (
-                          <button disabled={busyId === o.id} onClick={() => setStatus(o, NEXT[o.status]!)} className="h-8 border border-[#111110] px-3 font-mono text-[9px] uppercase tracking-[0.16em] hover:bg-[#111110] hover:text-[#F8F6F1]">
+                          <button disabled={busyId === o.id} onClick={() => setStatus(o, NEXT[o.status]!)} className="h-8 border border-[#111110] px-3 font-mono text-[13px] hover:bg-[#111110] hover:text-[#F8F6F1] font-medium">
                             → {NEXT[o.status]}
                           </button>
                         ) : (
@@ -269,7 +269,7 @@ export default function AdminPage() {
                       <Link href={"/track?code=" + o.order_code} className="font-mono text-[14px]">{o.order_code}</Link>
                       <div className="font-mono text-[9px] text-[#111110]/45">{fmtDate(o.created_at)}</div>
                     </div>
-                    <span className={"px-2 py-1 font-mono text-[9px] uppercase tracking-[0.14em] " + STATUS_STYLE[o.status]}>{o.status}</span>
+                    <span className={"px-2 py-1 font-mono text-[13px] font-medium " + STATUS_STYLE[o.status]}>{o.status}</span>
                   </div>
                   <div className="mt-2 text-[14px] font-medium">{o.customer_name} <span className="font-mono text-[11px] font-normal text-[#111110]/55">{o.phone}</span></div>
                   <div className="mt-1 text-[12px] text-[#111110]/70">{o.items.map((it) => it.qty + "× " + it.name + (it.edition ? " (" + it.edition + ")" : "")).join(", ")}</div>
@@ -281,7 +281,7 @@ export default function AdminPage() {
                         {STATUSES.map((s) => <option key={s}>{s}</option>)}
                       </select>
                       {NEXT[o.status] && (
-                        <button disabled={busyId === o.id} onClick={() => setStatus(o, NEXT[o.status]!)} className="h-9 bg-[#111110] px-3 font-mono text-[9px] uppercase tracking-[0.14em] text-[#F8F6F1]">
+                        <button disabled={busyId === o.id} onClick={() => setStatus(o, NEXT[o.status]!)} className="h-9 bg-[#111110] px-3 font-mono text-[13px] text-[#F8F6F1] font-medium">
                           → {NEXT[o.status]}
                         </button>
                       )}
@@ -300,13 +300,13 @@ export default function AdminPage() {
                 <div key={p.id} className={"border bg-white/70 p-4 " + (low ? "border-[#B8532A]" : "border-[#111110]/15")}>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-[10px] tracking-[0.1em] text-[#111110]/55">{p.sku}</span>
-                    <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-[#111110]/45">{p.category}</span>
+                    <span className="font-mono text-[13px] text-[#111110]/45 font-medium">{p.category}</span>
                   </div>
                   <div className="mt-2 font-serif text-[18px] leading-tight">{p.name}</div>
                   <div className="mt-1 font-mono text-[12px]">{formatKsh(p.price_ksh)}</div>
                   <div className="mt-4 flex items-center justify-between border-t border-[#111110]/10 pt-3">
                     <div>
-                      <div className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#111110]/50">Stock</div>
+                      <div className="font-mono text-[13px] text-[#111110]/50 font-medium">Stock</div>
                       <div className={"font-serif text-[26px] leading-none " + (low ? "text-[#B8532A]" : "")}>{p.stock_qty}</div>
                     </div>
                     <div className="flex items-center border border-[#111110]/25">
@@ -317,14 +317,14 @@ export default function AdminPage() {
                   <button
                     disabled={busyId === p.id}
                     onClick={() => patchProduct(p, { active: !p.active })}
-                    className={"mt-3 flex h-9 w-full items-center justify-between px-3 font-mono text-[9px] uppercase tracking-[0.18em] " + (p.active ? "bg-[#111110] text-[#F8F6F1]" : "border border-[#111110]/25 text-[#111110]/60")}
+                    className={"mt-3 flex h-9 w-full items-center justify-between px-3 font-mono text-[13px] font-medium " + (p.active ? "bg-[#111110] text-[#F8F6F1]" : "border border-[#111110]/25 text-[#111110]/60")}
                   >
                     <span>{p.active ? "Listed on store" : "Hidden from store"}</span>
                     <span className={"h-3 w-6 rounded-full p-0.5 " + (p.active ? "bg-[#B8532A]" : "bg-[#111110]/20")}>
                       <span className={"block h-2 w-2 rounded-full bg-white transition " + (p.active ? "translate-x-3" : "")} />
                     </span>
                   </button>
-                  {low && <div className="mt-2 font-mono text-[9px] uppercase tracking-[0.16em] text-[#B8532A]">{p.stock_qty === 0 ? "Out of stock" : "Low stock"}</div>}
+                  {low && <div className="mt-2 font-mono text-[13px] text-[#B8532A] font-medium">{p.stock_qty === 0 ? "Out of stock" : "Low stock"}</div>}
                 </div>
               );
             })}
@@ -332,7 +332,7 @@ export default function AdminPage() {
         )}
       </main>
       {toast && (
-        <div className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 bg-[#111110] px-4 py-3 font-mono text-[11px] uppercase tracking-[0.14em] text-[#F8F6F1] anim-rise">{toast}</div>
+        <div className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 bg-[#111110] px-4 py-3 font-mono text-[13px] text-[#F8F6F1] anim-rise font-medium">{toast}</div>
       )}
     </div>
   );
