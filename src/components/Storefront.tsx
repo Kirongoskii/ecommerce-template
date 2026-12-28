@@ -570,6 +570,7 @@ function BagDrawer({
   const [zone, setZone] = useState("nairobi");
   const [pay, setPay] = useState(PAYMENT_METHODS[0]);
   const [form, setForm] = useState({ name: "", phone: "", email: "", address: "" });
+  const [checkoutStep, setCheckoutStep] = useState<1 | 2>(1);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [done, setDone] = useState<{ code: string; total: number; zone: string } | null>(null);
@@ -675,6 +676,16 @@ function BagDrawer({
             {lines.length > 0 && (
               <div className="space-y-5 px-5 py-5">
                 <div>
+                  <div className="flex items-center justify-between text-[12px] font-medium text-[#111110]/65">
+                    <span>Step {checkoutStep} of 2 · {checkoutStep === 1 ? "Delivery & details" : "Payment & confirm"}</span>
+                    <span className="font-mono text-[#B8532A]">{checkoutStep === 1 ? "45%" : "85%"}</span>
+                  </div>
+                  <div className="mt-2 h-1.5 w-full overflow-hidden bg-[#111110]/10" role="progressbar" aria-valuenow={checkoutStep === 1 ? 45 : 85} aria-valuemin={0} aria-valuemax={100}>
+                    <div className="h-full bg-[#B8532A] transition-all duration-300" style={{ width: checkoutStep === 1 ? "45%" : "85%" }} />
+                  </div>
+                </div>
+                <div className={checkoutStep === 1 ? "space-y-5" : "hidden"}>
+                <div>
                   <div className="font-mono text-[13px] text-[#111110]/55 font-medium">Delivery</div>
                   <div className="mt-2 space-y-1.5">
                     {DELIVERY_ZONES.map((z) => {
@@ -705,6 +716,11 @@ function BagDrawer({
                     <input required placeholder="Delivery address" value={form.address} onChange={(e) => setForm({ ...form, address: e.target.value })} className="col-span-2 h-11 border border-[#111110]/20 bg-white px-3 outline-none focus:border-[#111110]" />
                   )}
                 </div>
+                <button type="button" onClick={() => setCheckoutStep(2)} data-step-next className="flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#111110] py-3.5 text-[14px] font-semibold text-[#F8F6F1] transition-all hover:bg-[#B8532A] active:scale-[0.98] cursor-pointer">
+                  Continue to payment <ArrowRight className="h-4 w-4" />
+                </button>
+                </div>
+                <div className={checkoutStep === 2 ? "space-y-5" : "hidden"}>
                 <div>
                   <div className="font-mono text-[13px] text-[#111110]/55 font-medium">Payment</div>
                   <div className="mt-2 grid grid-cols-3 gap-1.5">
@@ -721,9 +737,15 @@ function BagDrawer({
                   <div className="flex justify-between pt-1 font-serif text-[22px]"><span>Total</span><span className="font-mono text-[18px]">{formatKsh(total)}</span></div>
                 </div>
                 {error && <p className="text-[13px] text-[#B8532A]">{error}</p>}
-                <button disabled={submitting} className="flex h-13 w-full items-center justify-center gap-2 bg-[#B8532A] py-4 font-mono text-[13px] text-white transition hover:bg-[#111110] disabled:opacity-60 font-medium">
-                  {submitting ? "Placing order…" : "Place order · " + formatKsh(total)}
-                </button>
+                <div className="flex items-center gap-2.5">
+                  <button type="button" onClick={() => setCheckoutStep(1)} className="min-h-[48px] border border-[#111110]/25 px-4 text-[13.5px] font-medium text-[#111110] hover:border-[#111110] cursor-pointer">
+                    ← Back
+                  </button>
+                  <button disabled={submitting} className="flex min-h-[48px] flex-1 items-center justify-center gap-2 bg-[#B8532A] py-3.5 font-mono text-[13.5px] text-white transition-all hover:bg-[#111110] active:scale-[0.98] disabled:opacity-60 font-medium cursor-pointer">
+                    {submitting ? "Placing order…" : "Place order · " + formatKsh(total)}
+                  </button>
+                </div>
+                </div>
               </div>
             )}
           </form>
