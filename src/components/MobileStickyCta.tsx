@@ -42,7 +42,7 @@ export function MobileStickyCta({
     };
   }, [targetId]);
 
-  if (hidden || !scrolledPastHero || targetVisible || footerVisible) return null;
+  if (hidden || !scrolledPastHero || footerVisible) return null;
 
   return (
     <div

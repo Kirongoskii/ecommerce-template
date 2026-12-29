@@ -127,6 +127,7 @@ export default function Storefront() {
       <Header scrolled={scrolled} />
       <main>
         <Hero />
+        <MaterialSelector />
         <Catalog />
         <CustomEdition />
         <Atelier />
@@ -223,34 +224,104 @@ function Header({ scrolled }: { scrolled: boolean }) {
 
 function Hero() {
   return (
-    <section className="relative flex min-h-[92svh] items-end overflow-hidden border-b border-[#111110]/12 bg-[#E9E2D6] pt-16">
+    <section className="relative flex min-h-[96svh] items-end overflow-hidden border-b border-[#111110]/12 bg-[#111110] pt-16 text-[#FAF7F2]">
       <div className="absolute inset-0">
         <img
           src="/images/hero-lookbook.webp"
           alt="Cognac full-grain leather weekender bag on a travertine plinth at Kora Studio Nairobi"
-          className="h-full w-full object-cover object-[65%_45%]"
+          className="h-full w-full object-cover object-[68%_45%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#111110]/65 via-[#111110]/15 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0C0B]/92 via-[#0D0C0B]/40 to-[#0D0C0B]/25" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0C0B]/78 via-[#0D0C0B]/28 to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-4 pb-10 pt-24 md:px-10 md:pb-14">
-        <div className="max-w-xl bg-[#F8F6F1]/96 p-7 shadow-xl backdrop-blur-sm md:p-10">
-          <p className="text-[13px] font-medium text-[#B8532A]">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-12 pt-28 md:px-10 md:pb-16">
+        <div className="max-w-4xl">
+          <p className="text-[13.5px] font-medium tracking-[0.02em] text-[#E69B76]">
             Westgate &amp; Lavington Workshop · Nairobi
           </p>
-          <h1 className="mt-2 font-serif text-[clamp(30px,4vw,50px)] leading-[1.08] tracking-[-0.02em] text-[#111110]">
-            Kenyan leather bags, stoneware and textiles made in small batches.
+          <h1 className="mt-4 font-serif text-[clamp(46px,7.6vw,104px)] leading-[0.92] tracking-[-0.032em] text-[#FAF7F2] drop-shadow-[0_8px_32px_rgba(0,0,0,0.55)]">
+            Small-batch Kenyan leather, stoneware and textiles.
           </h1>
-          <p className="mt-3.5 text-[14.5px] leading-relaxed text-[#111110]/75 md:text-[15.5px]">
-            Every piece is cut, thrown or woven in Nairobi and delivered across Kenya with M-Pesa checkout.
-          </p>
-          <div className="mt-6">
+          <div className="mt-9 flex flex-wrap items-center gap-6">
             <a
               href="#shop"
-              className="group inline-flex h-12 items-center gap-3 bg-[#111110] px-7 text-[14px] font-medium text-[#F8F6F1] transition hover:bg-[#B8532A]"
+              className="group inline-flex h-14 items-center gap-3 bg-[#FAF7F2] px-9 text-[15px] font-semibold text-[#0D0C0B] transition hover:bg-[#D46A3E] hover:text-[#FAF7F2]"
             >
               Shop the collection <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </a>
+            <p className="text-[14.5px] text-[#FAF7F2]/75">
+              Cut, thrown &amp; woven in Nairobi · M-Pesa checkout nationwide
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function MaterialSelector() {
+  const [active, setActive] = useState(0);
+  const materials = [
+    {
+      word: "LEATHER",
+      cat: "Leather",
+      desc: "Full-grain vegetable-tanned Rift Valley hides, hand-burnished and stitched in our Lavington workshop to patina over decades.",
+      meta: "Lifetime seam repair · Numbered batches",
+    },
+    {
+      word: "STONEWARE",
+      cat: "Ceramics",
+      desc: "Wheel-thrown in small runs using Kenyan volcanic clays and matte ash glazes. Built for everyday tables.",
+      meta: "Kiln-fired in Nairobi · Dishwasher safe",
+    },
+    {
+      word: "TEXTILES",
+      cat: "Textiles",
+      desc: "Heavyweight hand-loomed cotton throws and table linens dyed in warm savannah ochres and deep indigo.",
+      meta: "100% East African cotton · Small-batch weaves",
+    },
+  ];
+  const current = materials[active] ?? materials[0];
+
+  return (
+    <section className="border-b border-white/10 bg-[#111110] py-20 text-[#FAF7F2] md:py-28">
+      <div className="mx-auto max-w-[1440px] px-5 md:px-10">
+        <p className="mb-6 font-mono text-[13px] text-[#E69B76]">Made by hand in three disciplines</p>
+        <div className="grid items-end gap-10 lg:grid-cols-12">
+          <div className="flex flex-col items-start gap-1 lg:col-span-7" role="tablist" aria-label="Workshop materials">
+            {materials.map((m, idx) => {
+              const isSel = idx === active;
+              return (
+                <button
+                  key={m.word}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSel}
+                  onClick={() => setActive(idx)}
+                  className={
+                    "cursor-pointer text-left font-serif text-[clamp(48px,8vw,108px)] leading-[0.92] tracking-[-0.03em] transition-colors " +
+                    (isSel ? "text-[#D46A3E]" : "text-[#FAF7F2]/20 hover:text-[#FAF7F2]/60")
+                  }
+                >
+                  {m.word}
+                </button>
+              );
+            })}
+          </div>
+          <div className="border-t border-white/15 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
+            <p className="text-[19px] leading-relaxed text-[#FAF7F2]/88">{current.desc}</p>
+            <p className="mt-4 font-mono text-[13px] text-[#E69B76]">{current.meta}</p>
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(new CustomEvent("kora-filter", { detail: current.cat }));
+                document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
+              }}
+              className="mt-7 inline-flex h-12 cursor-pointer items-center gap-2.5 bg-[#FAF7F2] px-7 text-[14px] font-semibold text-[#111110] transition hover:bg-[#D46A3E] hover:text-[#FAF7F2]"
+            >
+              Explore {current.word.toLowerCase()} <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </div>
@@ -384,7 +455,7 @@ function ProductCard({
           <h3 className="font-serif text-[16px] leading-[1.15] md:text-[19px]">{p.name}</h3>
           <span className="shrink-0 font-mono text-[11px] md:text-[12px]">{formatKsh(p.priceKsh)}</span>
         </div>
-        <p className="mt-2 hidden text-[12.5px] leading-relaxed text-[#111110]/65 md:block">{p.blurb}</p>
+        
         <div className="mt-3 flex items-center gap-1.5">
           {p.editions.map((e) => (
             <button
@@ -396,7 +467,7 @@ function ProductCard({
               style={{ background: e.hex }}
             />
           ))}
-          <span className="ml-1 truncate font-mono text-[13px] text-[#111110]/55 font-medium">{edition}</span>
+          
         </div>
         <button
           disabled={soldOut}
