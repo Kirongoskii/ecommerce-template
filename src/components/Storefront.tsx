@@ -164,7 +164,7 @@ function Header({ scrolled }: { scrolled: boolean }) {
     <header
       className={
         "fixed inset-x-0 top-0 z-50 transition-colors duration-500 " +
-        (solid ? "bg-[#F8F6F1]/95 backdrop-blur-md border-b border-[#111110]/12" : "bg-transparent border-b border-transparent")
+        "bg-[#F8F6F1]/95 backdrop-blur-md border-b border-[#111110]/12"
       }
     >
       <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 md:h-16 md:px-8">
