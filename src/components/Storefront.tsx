@@ -127,7 +127,6 @@ export default function Storefront() {
       <Header scrolled={scrolled} />
       <main>
         <Hero />
-        <MaterialSelector />
         <Catalog />
         <CustomEdition />
         <Atelier />
@@ -224,104 +223,34 @@ function Header({ scrolled }: { scrolled: boolean }) {
 
 function Hero() {
   return (
-    <section className="relative flex min-h-[96svh] items-end overflow-hidden border-b border-[#111110]/12 bg-[#111110] pt-16 text-[#FAF7F2]">
+    <section className="relative flex min-h-[92svh] items-end overflow-hidden border-b border-[#111110]/12 bg-[#DDD4C7] pt-16">
       <div className="absolute inset-0">
         <img
           src="/images/hero-lookbook.webp"
           alt="Cognac full-grain leather weekender bag on a travertine plinth at Kora Studio Nairobi"
           className="h-full w-full object-cover object-[68%_45%]"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0D0C0B]/92 via-[#0D0C0B]/40 to-[#0D0C0B]/25" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0D0C0B]/78 via-[#0D0C0B]/28 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#111110]/32 via-transparent to-transparent" />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-12 pt-28 md:px-10 md:pb-16">
-        <div className="max-w-4xl">
-          <p className="text-[13.5px] font-medium tracking-[0.02em] text-[#E69B76]">
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-10 pt-24 md:px-10 md:pb-14">
+        <div className="max-w-[660px] bg-[#F8F6F1] p-7 text-[#111110] shadow-[0_28px_70px_-24px_rgba(17,17,16,0.42)] sm:p-10 md:p-12">
+          <p className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#B4532A]">
             Westgate &amp; Lavington Workshop · Nairobi
           </p>
-          <h1 className="mt-4 font-serif text-[clamp(46px,7.6vw,104px)] leading-[0.92] tracking-[-0.032em] text-[#FAF7F2] drop-shadow-[0_8px_32px_rgba(0,0,0,0.55)]">
+          <h1 className="mt-4 font-serif text-[clamp(38px,5.2vw,66px)] leading-[0.96] tracking-[-0.03em] text-[#111110]">
             Small-batch Kenyan leather, stoneware and textiles.
           </h1>
-          <div className="mt-9 flex flex-wrap items-center gap-6">
+          <p className="mt-5 max-w-[44ch] text-[15.5px] leading-relaxed text-[#111110]/72">
+            Cut, thrown and woven in Nairobi in numbered runs, with M-Pesa checkout and nationwide delivery.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-5">
             <a
               href="#shop"
-              className="group inline-flex h-14 items-center gap-3 bg-[#FAF7F2] px-9 text-[15px] font-semibold text-[#0D0C0B] transition hover:bg-[#D46A3E] hover:text-[#FAF7F2]"
+              className="group inline-flex h-13 items-center gap-3 bg-[#111110] px-8 text-[14.5px] font-semibold text-[#F8F6F1] transition hover:bg-[#B4532A]"
             >
               Shop the collection <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </a>
-            <p className="text-[14.5px] text-[#FAF7F2]/75">
-              Cut, thrown &amp; woven in Nairobi · M-Pesa checkout nationwide
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-function MaterialSelector() {
-  const [active, setActive] = useState(0);
-  const materials = [
-    {
-      word: "LEATHER",
-      cat: "Leather",
-      desc: "Full-grain vegetable-tanned Rift Valley hides, hand-burnished and stitched in our Lavington workshop to patina over decades.",
-      meta: "Lifetime seam repair · Numbered batches",
-    },
-    {
-      word: "STONEWARE",
-      cat: "Ceramics",
-      desc: "Wheel-thrown in small runs using Kenyan volcanic clays and matte ash glazes. Built for everyday tables.",
-      meta: "Kiln-fired in Nairobi · Dishwasher safe",
-    },
-    {
-      word: "TEXTILES",
-      cat: "Textiles",
-      desc: "Heavyweight hand-loomed cotton throws and table linens dyed in warm savannah ochres and deep indigo.",
-      meta: "100% East African cotton · Small-batch weaves",
-    },
-  ];
-  const current = materials[active] ?? materials[0];
-
-  return (
-    <section className="border-b border-white/10 bg-[#111110] py-20 text-[#FAF7F2] md:py-28">
-      <div className="mx-auto max-w-[1440px] px-5 md:px-10">
-        <p className="mb-6 font-mono text-[13px] text-[#E69B76]">Made by hand in three disciplines</p>
-        <div className="grid items-end gap-10 lg:grid-cols-12">
-          <div className="flex flex-col items-start gap-1 lg:col-span-7" role="tablist" aria-label="Workshop materials">
-            {materials.map((m, idx) => {
-              const isSel = idx === active;
-              return (
-                <button
-                  key={m.word}
-                  type="button"
-                  role="tab"
-                  aria-selected={isSel}
-                  onClick={() => setActive(idx)}
-                  className={
-                    "cursor-pointer text-left font-serif text-[clamp(48px,8vw,108px)] leading-[0.92] tracking-[-0.03em] transition-colors " +
-                    (isSel ? "text-[#D46A3E]" : "text-[#FAF7F2]/20 hover:text-[#FAF7F2]/60")
-                  }
-                >
-                  {m.word}
-                </button>
-              );
-            })}
-          </div>
-          <div className="border-t border-white/15 pt-6 lg:col-span-5 lg:border-t-0 lg:border-l lg:pl-10 lg:pt-0">
-            <p className="text-[19px] leading-relaxed text-[#FAF7F2]/88">{current.desc}</p>
-            <p className="mt-4 font-mono text-[13px] text-[#E69B76]">{current.meta}</p>
-            <button
-              type="button"
-              onClick={() => {
-                window.dispatchEvent(new CustomEvent("kora-filter", { detail: current.cat }));
-                document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" });
-              }}
-              className="mt-7 inline-flex h-12 cursor-pointer items-center gap-2.5 bg-[#FAF7F2] px-7 text-[14px] font-semibold text-[#111110] transition hover:bg-[#D46A3E] hover:text-[#FAF7F2]"
-            >
-              Explore {current.word.toLowerCase()} <ArrowRight className="h-4 w-4" />
-            </button>
           </div>
         </div>
       </div>
@@ -361,9 +290,50 @@ function Catalog() {
     return l;
   }, [cat, sort]);
 
+  const spotlight = PRODUCTS[0];
+
   return (
-    <section id="shop" className="scroll-mt-16 border-b border-[#111110]/12">
+    <section id="shop" className="scroll-mt-16 border-b border-[#111110]/12 bg-[#F8F6F1]">
       <div className="mx-auto max-w-[1440px] px-4 md:px-8">
+        {/* Lookbook Spotlight — One piece, one headline, one price */}
+        {spotlight && (
+          <Reveal className="grid items-center gap-8 border-b border-[#111110]/12 py-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
+            <div className="overflow-hidden bg-[#EDE7DC] lg:col-span-7">
+              <img
+                src={spotlight.image}
+                alt={spotlight.name}
+                className="aspect-[16/11] w-full object-cover"
+              />
+            </div>
+            <div className="flex flex-col justify-center lg:col-span-5">
+              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-[#B4532A]">
+                Studio piece · {spotlight.category}
+              </p>
+              <h2 className="mt-3 font-serif text-[clamp(36px,4.4vw,58px)] leading-[0.98] tracking-[-0.028em] text-[#111110]">
+                {spotlight.name}
+              </h2>
+              <p className="mt-4 max-w-[42ch] text-[15.5px] leading-relaxed text-[#111110]/70">
+                {spotlight.blurb}
+              </p>
+              <p className="mt-6 font-mono text-[22px] font-semibold text-[#111110]">
+                {formatKsh(spotlight.priceKsh)}
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => add(spotlight, 0)}
+                  className="inline-flex h-13 cursor-pointer items-center gap-2.5 bg-[#111110] px-8 text-[14.5px] font-semibold text-[#F8F6F1] transition hover:bg-[#B4532A]"
+                >
+                  Add to bag <ArrowRight className="h-4 w-4" />
+                </button>
+                <span className="font-mono text-[12.5px] text-[#111110]/55">
+                  {spotlight.editions.map((e) => e.name).join(" · ")}
+                </span>
+              </div>
+            </div>
+          </Reveal>
+        )}
+
         <Reveal className="grid gap-6 border-b border-[#111110]/12 py-12 md:grid-cols-[1fr_auto] md:items-end md:py-16">
           <div>
             <h2 className="font-serif text-[44px] leading-[0.95] tracking-[-0.02em] md:text-[76px]">
