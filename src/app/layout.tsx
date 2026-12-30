@@ -31,7 +31,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={playfair.variable + " " + inter.variable}>
-      <body className="min-h-screen bg-[#F8F6F1] text-[#111110] antialiased selection:bg-[#B8532A]/20">{children}</body>
+      <body className="min-h-screen bg-[#F3EFEA] text-[#241A1C] antialiased selection:bg-[#B8532A]/20">{children}</body>
     </html>
   );
 }

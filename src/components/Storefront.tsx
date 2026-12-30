@@ -11,6 +11,9 @@ import {
   ArrowUpRight,
   Check,
   Package,
+  Sparkles,
+  Layers,
+  Feather,
 } from "lucide-react";
 import {
   PRODUCTS,
@@ -72,9 +75,11 @@ function Reveal({ children, className = "", delay = 0 }: { children: React.React
 
 export function Logo({ dark = false }: { dark?: boolean }) {
   return (
-    <span className="flex items-baseline gap-1.5 sm:gap-2">
-      <span className={"font-serif text-[22px] leading-none tracking-[-0.01em] " + (dark ? "text-[#F8F6F1]" : "text-[#111110]")}>Kora</span>
-      <span className={"whitespace-nowrap text-[12px] sm:text-[13px] " + (dark ? "text-[#F8F6F1]/60" : "text-[#111110]/55")}>Studio Nairobi</span>
+    <span className="inline-flex items-baseline gap-1">
+      <span className={"font-sans text-[17px] font-medium uppercase tracking-[0.28em] " + (dark ? "text-[#F3EFEA]" : "text-[#241A1C]")}>
+        KORA
+      </span>
+      <span className={"text-[11px] " + (dark ? "text-[#D9B6BC]" : "text-[#571722]")}>°</span>
     </span>
   );
 }
@@ -124,31 +129,32 @@ export default function Storefront() {
 
   return (
     <Ctx.Provider value={ctx}>
-      <Header scrolled={scrolled} />
-      <main>
-        <Hero />
-        <Catalog />
-        <CustomEdition />
-        <Atelier />
-      </main>
-      <Footer />
+      <div className="min-h-screen bg-[#F3EFEA] text-[#241A1C]">
+        <Header scrolled={scrolled} />
+        <main>
+          <Hero />
+          <FeatureNotes />
+          <FeaturedEditorial />
+          <Catalog />
+          <CustomEdition />
+          <Atelier />
+        </main>
+        <Footer />
+      </div>
       <BagDrawer open={bagOpen} onClose={() => setBagOpen(false)} lines={lines} setLines={setLines} />
       <AiStylist open={stylistOpen} onClose={() => setStylistOpen(false)} />
       <MobileStickyCta
         hidden={bagOpen || stylistOpen}
-        label={lines.reduce((n, l) => n + l.qty, 0) > 0 ? `View bag (${lines.reduce((n, l) => n + l.qty, 0)})` : "Shop the collection"}
+        label={count > 0 ? "View bag (" + count + ")" : "Explore collection"}
         targetId="shop"
-        onAction={lines.reduce((n, l) => n + l.qty, 0) > 0 ? () => setBagOpen(true) : undefined}
+        onAction={count > 0 ? () => setBagOpen(true) : undefined}
       />
       {toast && (
-        <div className="fixed bottom-5 left-1/2 z-[70] -translate-x-1/2 anim-rise">
-          <div className="flex items-center gap-2 bg-[#111110] px-4 py-3 text-[#F8F6F1] shadow-xl">
-            <Check className="h-3.5 w-3.5 text-[#E29A6E]" />
-            <span className="font-mono text-[13px] font-medium ">{toast}</span>
-            <button onClick={() => setBagOpen(true)} className="ml-2 border-b border-[#E29A6E] font-mono text-[13px] text-[#E29A6E] font-medium">
-              View bag
-            </button>
-          </div>
+        <div
+          role="status"
+          className="fixed bottom-20 left-1/2 z-50 -translate-x-1/2 rounded-full bg-[#571722] px-5 py-2.5 text-[12.5px] font-medium text-[#F3EFEA] shadow-xl md:bottom-6"
+        >
+          {toast}
         </div>
       )}
     </Ctx.Provider>
@@ -156,101 +162,104 @@ export default function Storefront() {
 }
 
 function Header({ scrolled }: { scrolled: boolean }) {
-  const { count, openBag, openStylist } = useBag();
-  const [menu, setMenu] = useState(false);
-  const solid = scrolled || menu;
+  const { count, openBag } = useBag();
   return (
     <header
-      className={
-        "fixed inset-x-0 top-0 z-50 transition-colors duration-500 " +
-        "bg-[#F8F6F1]/95 backdrop-blur-md border-b border-[#111110]/12"
-      }
+      className={"sticky top-0 z-40 transition-colors " + (scrolled ? "border-b border-[#241A1C]/10 bg-[#F3EFEA]/95 backdrop-blur-md" : "bg-[#F3EFEA]")}
     >
-      <div className="mx-auto flex h-14 max-w-[1440px] items-center justify-between px-4 md:h-16 md:px-8">
-        <Link href="/" aria-label="Kora Studio Nairobi home">
+      <div className="mx-auto flex h-[66px] max-w-[1200px] items-center justify-between px-5 sm:px-8">
+        <Link href="/" className="no-underline">
           <Logo />
         </Link>
-        <nav className="hidden items-center gap-7 md:flex">
-          {[
-            ["Shop", "/#shop"],
-            ["Custom pieces", "/#custom"],
-            ["Our studio", "/#atelier"],
-            ["Track order", "/track"],
-          ].map(([l, h]) => (
-            <a key={l} href={h} className="text-[14px] font-medium text-[#111110]/75 transition hover:text-[#B8532A]">
-              {l}
-            </a>
-          ))}
-          <button onClick={openStylist} className="text-[14px] font-medium text-[#B8532A] transition hover:text-[#111110]">
-            Ask us
-          </button>
+
+        <nav
+          aria-label="Primary navigation"
+          className="hidden items-center gap-4 text-[11px] font-medium uppercase tracking-[0.18em] text-[#5B4D4F] md:flex"
+        >
+          <a href="#top" className="text-[#241A1C] no-underline hover:text-[#571722]">Home</a>
+          <span aria-hidden="true" className="text-[#241A1C]/25">/</span>
+          <a href="#shop" className="no-underline hover:text-[#571722]">Collection</a>
+          <span aria-hidden="true" className="text-[#241A1C]/25">/</span>
+          <a href="#atelier" className="no-underline hover:text-[#571722]">About</a>
+          <span aria-hidden="true" className="text-[#241A1C]/25">/</span>
+          <Link href="/track" className="no-underline hover:text-[#571722]">Track</Link>
         </nav>
-        <div className="flex items-center gap-2">
+
+        <div className="flex items-center gap-4">
+          <span className="hidden border-l border-[#241A1C]/15 pl-4 text-[11px] tracking-[0.1em] text-[#6B5D5E] sm:inline">
+            WESTGATE · NAIROBI
+          </span>
           <button
+            type="button"
             onClick={openBag}
-            className="flex h-9 items-center gap-2 bg-[#111110] px-3 text-[#F8F6F1] transition hover:bg-[#B8532A]"
-            aria-label={"Open shopping bag, " + count + " items"}
+            aria-label="Open shopping bag"
+            className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#241A1C]/15 text-[#241A1C] transition-colors hover:border-[#571722] hover:text-[#571722]"
           >
-            <ShoppingBag className="h-3.5 w-3.5" />
-            <span className="hidden font-mono text-[13px] sm:inline font-medium">Bag</span>
-            <span className="min-w-[18px] bg-[#B8532A] px-1 text-center font-mono text-[10px] leading-[18px] text-white">{count}</span>
-          </button>
-          <button onClick={() => setMenu((m) => !m)} className="flex h-9 w-9 items-center justify-center border border-[#111110]/20 md:hidden" aria-label="Menu">
-            {menu ? <X className="h-4 w-4" /> : <span className="flex flex-col gap-[5px]"><span className="block h-px w-4 bg-[#111110]" /><span className="block h-px w-4 bg-[#111110]" /></span>}
+            <ShoppingBag className="h-4 w-4" />
+            {count > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-[#571722] px-1 text-[10px] font-semibold text-[#F3EFEA]">
+                {count}
+              </span>
+            )}
           </button>
         </div>
       </div>
-      {menu && (
-        <div className="border-t border-[#111110]/10 bg-[#F8F6F1] px-4 pb-4 md:hidden anim-fade">
-          {[
-            ["Shop the collection", "/#shop"],
-            ["Custom pieces", "/#custom"],
-            ["Our studio", "/#atelier"],
-            ["Track order", "/track"],
-          ].map(([l, h]) => (
-            <a key={l} href={h} onClick={() => setMenu(false)} className="flex items-center justify-between border-b border-[#111110]/10 py-3 font-serif text-xl">
-              {l} <ArrowUpRight className="h-4 w-4" />
-            </a>
-          ))}
-          <button onClick={() => { setMenu(false); openStylist(); }} className="flex w-full items-center justify-between py-3 text-left font-serif text-xl text-[#B8532A]">
-            Ask us a question <ArrowUpRight className="h-4 w-4" />
-          </button>
-        </div>
-      )}
     </header>
   );
 }
 
 function Hero() {
   return (
-    <section className="relative flex min-h-[92svh] items-end overflow-hidden border-b border-[#111110]/12 bg-[#DDD4C7] pt-16">
-      <div className="absolute inset-0">
-        <img
-          src="/images/hero-lookbook.webp"
-          alt="Cognac full-grain leather weekender bag on a travertine plinth at Kora Studio Nairobi"
-          className="h-full w-full object-cover object-[68%_45%]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#111110]/32 via-transparent to-transparent" />
-      </div>
-
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 pb-10 pt-24 md:px-10 md:pb-14">
-        <div className="max-w-[660px] bg-[#F8F6F1] p-7 text-[#111110] shadow-[0_28px_70px_-24px_rgba(17,17,16,0.42)] sm:p-10 md:p-12">
-          <p className="font-mono text-[12.5px] font-semibold uppercase tracking-[0.14em] text-[#B4532A]">
-            Westgate &amp; Lavington Workshop · Nairobi
+    <section id="top" className="relative overflow-hidden bg-[#E7DED6]">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 lg:grid-cols-12">
+        {/* Left Burgundy Rounded Arch Block (Reference 2 FORMA signature shape) */}
+        <div className="relative z-10 bg-[#571722] px-6 py-12 text-[#F5EFEA] sm:px-10 sm:py-16 lg:col-span-6 lg:rounded-br-[280px] lg:py-20 lg:pr-14">
+          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#DFC4C8]">
+            Objects & Craft · Nairobi
           </p>
-          <h1 className="mt-4 font-serif text-[clamp(38px,5.2vw,66px)] leading-[0.96] tracking-[-0.03em] text-[#111110]">
-            Small-batch Kenyan leather, stoneware and textiles.
+          <h1 className="mt-5 font-sans text-[38px] font-light uppercase leading-[1.06] tracking-[0.06em] text-[#F7F2EC] sm:text-[50px] lg:text-[54px]">
+            Objects
+            <br />
+            That Create
+            <br />
+            <span className="font-serif italic font-normal tracking-[0.02em] text-[#F7F2EC]">
+              Atmosphere
+            </span>
           </h1>
-          <p className="mt-5 max-w-[44ch] text-[15.5px] leading-relaxed text-[#111110]/72">
-            Cut, thrown and woven in Nairobi in numbered runs, with M-Pesa checkout and nationwide delivery.
+          <p className="mt-5 max-w-[360px] text-[14.5px] leading-[1.65] text-[#E6D3D6]">
+            Full-grain Kenyan leather, architectural stoneware, and handwoven textiles crafted for a calm, expressive space.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-5">
+          <div className="mt-8 flex flex-wrap items-center gap-5">
             <a
               href="#shop"
-              className="group inline-flex h-13 items-center gap-3 bg-[#111110] px-8 text-[14.5px] font-semibold text-[#F8F6F1] transition hover:bg-[#B4532A]"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#F5EFEA] px-6 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#241A1C] no-underline transition-opacity hover:opacity-90"
             >
-              Shop the collection <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+              <span>Explore Collection</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
+            <a
+              href="#atelier"
+              className="text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#E8D6D9] no-underline underline-offset-4 hover:underline"
+            >
+              About Us
+            </a>
+          </div>
+        </div>
+
+        {/* Right Stone Studio Composition */}
+        <div className="relative flex items-center justify-center bg-[#E7DED6] px-6 py-10 sm:px-10 lg:col-span-6 lg:py-14">
+          <div className="relative w-full max-w-[460px]">
+            <div className="overflow-hidden rounded-t-[200px] rounded-b-[24px] bg-[#DFD4CA] shadow-[0_30px_60px_-24px_rgba(36,26,28,0.22)]">
+              <img
+                src="/images/product-vase.webp"
+                alt="Kora Studio sculptural terracotta vessel on warm stone"
+                className="aspect-[4/4.3] w-full object-cover"
+              />
+            </div>
+            <div className="mt-4 flex items-center justify-between text-[11.5px] uppercase tracking-[0.14em] text-[#5B4D4F]">
+              <span>Terracotta Vessel No. 04</span>
+              <span className="font-semibold text-[#571722]">{formatKsh(5200)}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -258,196 +267,281 @@ function Hero() {
   );
 }
 
-type Sort = "featured" | "asc" | "desc";
-
-function Catalog() {
-  const { add } = useBag();
-  const [cat, setCat] = useState<string>("All");
-  const [sort, setSort] = useState<Sort>("featured");
-  const [editions, setEditions] = useState<Record<string, string>>({});
-  const [stock, setStock] = useState<Record<string, { qty: number; active: boolean }>>({});
-
-  useEffect(() => {
-    const onFilter = (e: Event) => setCat((e as CustomEvent<string>).detail);
-    window.addEventListener("kora-filter", onFilter);
-    fetch("/api/products")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (!j?.products) return;
-        const m: Record<string, { qty: number; active: boolean }> = {};
-        for (const p of j.products) m[p.sku] = { qty: p.stock_qty, active: p.active };
-        setStock(m);
-      })
-      .catch(() => undefined);
-    return () => window.removeEventListener("kora-filter", onFilter);
-  }, []);
-
-  const list = useMemo(() => {
-    let l = PRODUCTS.filter((p) => cat === "All" || p.category === cat);
-    if (sort === "asc") l = [...l].sort((a, b) => a.priceKsh - b.priceKsh);
-    if (sort === "desc") l = [...l].sort((a, b) => b.priceKsh - a.priceKsh);
-    if (sort === "featured") l = [...l].sort((a, b) => a.featured - b.featured);
-    return l;
-  }, [cat, sort]);
-
-  const spotlight = PRODUCTS[0];
-
+function FeatureNotes() {
+  const notes = [
+    { icon: Layers, title: "Aesthetics", desc: "Thoughtful proportion in every stitch and glaze" },
+    { icon: Feather, title: "Natural Materials", desc: "Full-grain leather, stoneware clay, hand-braided sisal" },
+    { icon: Sparkles, title: "For Your Space", desc: "Small-batch pieces made in our Nairobi studios" },
+  ];
   return (
-    <section id="shop" className="scroll-mt-16 border-b border-[#111110]/12 bg-[#F8F6F1]">
-      <div className="mx-auto max-w-[1440px] px-4 md:px-8">
-        {/* Lookbook Spotlight — One piece, one headline, one price */}
-        {spotlight && (
-          <Reveal className="grid items-center gap-8 border-b border-[#111110]/12 py-14 lg:grid-cols-12 lg:gap-12 lg:py-20">
-            <div className="overflow-hidden bg-[#EDE7DC] lg:col-span-7">
-              <img
-                src={spotlight.image}
-                alt={spotlight.name}
-                className="aspect-[16/11] w-full object-cover"
-              />
-            </div>
-            <div className="flex flex-col justify-center lg:col-span-5">
-              <p className="font-mono text-[12px] font-semibold uppercase tracking-[0.16em] text-[#B4532A]">
-                Studio piece · {spotlight.category}
-              </p>
-              <h2 className="mt-3 font-serif text-[clamp(36px,4.4vw,58px)] leading-[0.98] tracking-[-0.028em] text-[#111110]">
-                {spotlight.name}
-              </h2>
-              <p className="mt-4 max-w-[42ch] text-[15.5px] leading-relaxed text-[#111110]/70">
-                {spotlight.blurb}
-              </p>
-              <p className="mt-6 font-mono text-[22px] font-semibold text-[#111110]">
-                {formatKsh(spotlight.priceKsh)}
-              </p>
-              <div className="mt-7 flex flex-wrap items-center gap-4">
-                <button
-                  type="button"
-                  onClick={() => add(spotlight, 0)}
-                  className="inline-flex h-13 cursor-pointer items-center gap-2.5 bg-[#111110] px-8 text-[14.5px] font-semibold text-[#F8F6F1] transition hover:bg-[#B4532A]"
-                >
-                  Add to bag <ArrowRight className="h-4 w-4" />
-                </button>
-                <span className="font-mono text-[12.5px] text-[#111110]/55">
-                  {spotlight.editions.map((e) => e.name).join(" · ")}
-                </span>
+    <section className="border-y border-[#241A1C]/10 bg-[#ECE5DE]">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 divide-y divide-[#241A1C]/10 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8">
+        {notes.map((n) => {
+          const Icon = n.icon;
+          return (
+            <div key={n.title} className="flex items-start gap-4 py-6 sm:px-6 sm:first:pl-0 sm:last:pr-0">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#571722]/25 text-[#571722]">
+                <Icon className="h-4 w-4" strokeWidth={1.5} />
+              </span>
+              <div>
+                <h2 className="text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#241A1C]">
+                  {n.title}
+                </h2>
+                <p className="mt-1 text-[13px] leading-[1.5] text-[#6B5D5E]">{n.desc}</p>
               </div>
             </div>
-          </Reveal>
-        )}
+          );
+        })}
+      </div>
+    </section>
+  );
+}
 
-        <Reveal className="grid gap-6 border-b border-[#111110]/12 py-12 md:grid-cols-[1fr_auto] md:items-end md:py-16">
+function FeaturedEditorial() {
+  const { add } = useBag();
+  const thumbProducts = [PRODUCTS[6], PRODUCTS[1], PRODUCTS[3], PRODUCTS[4], PRODUCTS[5]];
+  const pairA = PRODUCTS[2]; // Pour-Over Set
+  const pairB = PRODUCTS[7]; // Sisal Market Tote
+
+  return (
+    <section className="bg-[#F3EFEA] py-14 sm:py-20">
+      <div className="mx-auto max-w-[1200px] space-y-10 px-5 sm:space-y-14 sm:px-8">
+        {/* Featured Collection Row (Reference 2: big rounded photo left, COLLECTION heading right) */}
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+          <div className="overflow-hidden rounded-[22px] bg-[#E5DDD5] lg:col-span-7">
+            <img
+              src="/images/product-ceramics.webp"
+              alt="Charcoal and terracotta stoneware pour-over set"
+              className="aspect-[16/10] w-full object-cover"
+            />
+          </div>
+          <div className="lg:col-span-5">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7D6C6E]">
+              Collection
+            </p>
+            <h2 className="mt-3 font-sans text-[30px] font-light uppercase leading-[1.1] tracking-[0.06em] text-[#241A1C] sm:text-[36px]">
+              Stoneware &amp;{" "}
+              <span className="font-serif italic normal-case tracking-normal text-[#571722]">
+                Leather
+              </span>
+            </h2>
+            <p className="mt-3.5 text-[14px] leading-[1.65] text-[#6B5D5E]">
+              Minimal forms, raw kiln textures, and vegetable-tanned hides built to age gracefully in daily Nairobi life.
+            </p>
+            <a
+              href="#shop"
+              className="mt-6 inline-flex min-h-[42px] items-center gap-2 rounded-full border border-[#241A1C]/30 px-6 text-[11.5px] font-medium uppercase tracking-[0.16em] text-[#241A1C] no-underline transition-colors hover:border-[#571722] hover:bg-[#571722] hover:text-[#F3EFEA]"
+            >
+              <span>View All</span>
+              <ArrowUpRight className="h-3.5 w-3.5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Five-Square Image Strip (Reference 2) */}
+        <div className="grid grid-cols-5 gap-2.5 sm:gap-4">
+          {thumbProducts.map((p) => (
+            <a
+              key={p.id}
+              href="#shop"
+              className="group block overflow-hidden rounded-[14px] bg-[#E6DED6] sm:rounded-[18px]"
+            >
+              <img
+                src={p.image}
+                alt={p.name}
+                className="aspect-square w-full object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+            </a>
+          ))}
+        </div>
+
+        {/* Full-Width Burgundy "NEW COLLECTION" Banner (Reference 2) */}
+        <div className="grid grid-cols-1 overflow-hidden rounded-[24px] bg-[#571722] text-[#F5EFEA] md:grid-cols-12">
+          <div className="md:col-span-4">
+            <img
+              src="/images/hero-lookbook.webp"
+              alt="Rift Weekender cognac leather bag"
+              className="h-[200px] w-full object-cover md:h-full"
+            />
+          </div>
+          <div className="flex flex-col justify-between gap-6 p-7 sm:p-10 md:col-span-8 md:flex-row md:items-center">
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#DFC4C8]">
+                New Collection
+              </p>
+              <h2 className="mt-2 font-sans text-[28px] font-light uppercase tracking-[0.06em] text-[#F7F2EC] sm:text-[36px]">
+                Atelier Essentials
+              </h2>
+              <p className="mt-2 text-[14px] text-[#E6D3D6]">
+                Signature weekender bags, desk valets, and small-batch stoneware ready for same-day Nairobi delivery.
+              </p>
+            </div>
+            <a
+              href="#shop"
+              aria-label="Browse Atelier Essentials"
+              className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[#F5EFEA]/45 text-[#F5EFEA] no-underline transition-colors hover:bg-[#F5EFEA] hover:text-[#571722]"
+            >
+              <ArrowRight className="h-5 w-5" />
+            </a>
+          </div>
+        </div>
+
+        {/* Paired Editorial Product Tiles (Reference 2 bottom section) */}
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
+          {[pairA, pairB].map((item, idx) => (
+            <article
+              key={item.id}
+              className="grid grid-cols-12 items-center gap-5 rounded-[22px] bg-[#ECE5DE] p-5 sm:p-6"
+            >
+              <div className="relative col-span-6">
+                {idx === 1 && (
+                  <div
+                    aria-hidden="true"
+                    className="absolute -inset-2 rounded-t-[100px] bg-[#571722]"
+                  />
+                )}
+                <div className="relative overflow-hidden rounded-[16px] bg-[#E3DAD1]">
+                  <img
+                    src={item.image}
+                    alt={item.name}
+                    className="aspect-square w-full object-cover"
+                  />
+                </div>
+              </div>
+              <div className="col-span-6">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#571722]">
+                  {item.shortName}
+                </p>
+                <p className="mt-2 text-[13px] leading-[1.55] text-[#5B4D4F]">
+                  {item.blurb}
+                </p>
+                <p className="mt-3 text-[14px] font-semibold text-[#241A1C]">
+                  {formatKsh(item.priceKsh)}
+                </p>
+                <button
+                  type="button"
+                  onClick={() =>
+                    add({
+                      sku: item.sku,
+                      name: item.name,
+                      priceKsh: item.priceKsh,
+                      edition: item.editions[0]?.name,
+                      image: item.image,
+                    })
+                  }
+                  className="mt-4 inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#241A1C]/30 px-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#241A1C] transition-colors hover:border-[#571722] hover:bg-[#571722] hover:text-[#F3EFEA]"
+                >
+                  <span>Shop</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Catalog() {
+  const [cat, setCat] = useState<string>("All");
+  const [selectedEditions, setSelectedEditions] = useState<Record<string, string>>({});
+  const { add } = useBag();
+
+  const items = useMemo(
+    () => (cat === "All" ? PRODUCTS : PRODUCTS.filter((p) => p.category === cat)),
+    [cat]
+  );
+
+  return (
+    <section id="shop" className="border-t border-[#241A1C]/10 bg-[#F3EFEA] py-14 sm:py-20">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
-            <h2 className="font-serif text-[44px] leading-[0.95] tracking-[-0.02em] md:text-[76px]">
-              The collection
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#7D6C6E]">
+              Complete Catalogue
+            </p>
+            <h2 className="mt-2 font-sans text-[28px] font-light uppercase tracking-[0.05em] text-[#241A1C] sm:text-[36px]">
+              All{" "}
+              <span className="font-serif italic normal-case tracking-normal text-[#571722]">
+                Objects
+              </span>
             </h2>
           </div>
-          <p className="max-w-[360px] text-[14px] leading-relaxed text-[#111110]/65">
-            Every piece is cut, stitched, thrown or woven by hand in Nairobi. Stock is updated as pieces sell.
-          </p>
-        </Reveal>
-        <div className="sticky top-14 z-30 -mx-4 flex flex-col gap-3 border-b border-[#111110]/12 bg-[#F8F6F1]/95 px-4 py-3 backdrop-blur md:top-16 md:mx-0 md:flex-row md:items-center md:justify-between md:px-0">
-          <div className="no-scrollbar flex gap-1.5 overflow-x-auto">
+          <div className="flex flex-wrap gap-2">
             {["All", ...CATEGORIES].map((c) => (
               <button
                 key={c}
+                type="button"
                 onClick={() => setCat(c)}
-                className={
-                  "h-9 shrink-0 border px-3.5 font-mono text-[13px] transition font-medium " +
-                  (cat === c ? "border-[#111110] bg-[#111110] text-[#F8F6F1]" : "border-[#111110]/20 hover:border-[#111110]")
-                }
+                className={"rounded-full px-4 py-2 text-[11.5px] font-medium uppercase tracking-[0.14em] transition-colors " + (cat === c ? "bg-[#571722] text-[#F3EFEA]" : "border border-[#241A1C]/20 text-[#5B4D4F] hover:border-[#571722] hover:text-[#571722]")}
               >
                 {c}
               </button>
             ))}
           </div>
-          <label className="flex items-center gap-2 font-mono text-[13px] text-[#111110]/60 font-medium">
-            Sort
-            <select value={sort} onChange={(e) => setSort(e.target.value as Sort)} className="h-9 border border-[#111110]/20 bg-transparent px-2 font-mono text-[13px] text-[#111110] font-medium">
-              <option value="featured">Featured</option>
-              <option value="asc">Price: Low–High</option>
-              <option value="desc">Price: High–Low</option>
-            </select>
-          </label>
         </div>
-        <div className="grid grid-cols-2 gap-x-3 gap-y-10 py-8 md:gap-x-6 lg:grid-cols-4 lg:py-12">
-          {list.map((p, i) => (
-            <ProductCard
-              key={p.id}
-              p={p}
-              index={i}
-              edition={editions[p.id] ?? p.editions[0].name}
-              onEdition={(e) => setEditions((s) => ({ ...s, [p.id]: e }))}
-              stock={stock[p.sku]}
-              onAdd={(edition) => add({ sku: p.sku, name: p.name, priceKsh: p.priceKsh, edition, image: p.image })}
-            />
-          ))}
+
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {items.map((p) => {
+            const activeEdition = selectedEditions[p.id] ?? p.editions[0]?.name ?? "";
+            return (
+              <article
+                key={p.id}
+                className="flex flex-col overflow-hidden rounded-[20px] bg-[#ECE5DE] transition-shadow hover:shadow-[0_18px_40px_-20px_rgba(36,26,28,0.2)]"
+              >
+                <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#E3DAD1]">
+                  <img src={p.image} alt={p.name} className="h-full w-full object-cover" />
+                  {p.badge && (
+                    <span className="absolute left-3 top-3 rounded-full bg-[#571722] px-3 py-1 text-[10.5px] font-medium uppercase tracking-[0.12em] text-[#F3EFEA]">
+                      {p.badge}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-1 flex-col p-5">
+                  <p className="text-[10.5px] uppercase tracking-[0.16em] text-[#7D6C6E]">{p.category}</p>
+                  <h3 className="mt-1.5 text-[15px] font-medium leading-[1.3] text-[#241A1C]">
+                    {p.shortName}
+                  </h3>
+                  <p className="mt-1.5 text-[14px] font-semibold text-[#571722]">
+                    {formatKsh(p.priceKsh)}
+                  </p>
+                  <div className="mt-3 flex items-center gap-2">
+                    {p.editions.map((ed) => (
+                      <button
+                        key={ed.name}
+                        type="button"
+                        title={ed.name}
+                        aria-label={ed.name}
+                        onClick={() => setSelectedEditions((prev) => ({ ...prev, [p.id]: ed.name }))}
+                        className={"h-5 w-5 rounded-full border transition-transform " + (activeEdition === ed.name ? "scale-110 border-[#571722] ring-2 ring-[#571722]/30" : "border-[#241A1C]/20")}
+                        style={{ backgroundColor: ed.hex }}
+                      />
+                    ))}
+                    <span className="ml-1 text-[11px] text-[#6B5D5E]">{activeEdition}</span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      add({
+                        sku: p.sku,
+                        name: p.name,
+                        priceKsh: p.priceKsh,
+                        edition: activeEdition,
+                        image: p.image,
+                      })
+                    }
+                    className="mt-5 inline-flex min-h-[40px] w-full items-center justify-center rounded-full border border-[#241A1C]/25 bg-[#F3EFEA] text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#241A1C] transition-colors hover:border-[#571722] hover:bg-[#571722] hover:text-[#F3EFEA]"
+                  >
+                    Add to Bag
+                  </button>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
-  );
-}
-
-function ProductCard({
-  p,
-  index,
-  edition,
-  onEdition,
-  stock,
-  onAdd,
-}: {
-  p: Product;
-  index: number;
-  edition: string;
-  onEdition: (e: string) => void;
-  stock?: { qty: number; active: boolean };
-  onAdd: (edition: string) => void;
-}) {
-  const soldOut = stock ? stock.qty <= 0 || !stock.active : false;
-  const low = stock && stock.qty > 0 && stock.qty <= 4;
-  return (
-    <Reveal delay={(index % 4) * 90} className="group flex flex-col">
-      <div className="relative aspect-[4/5] overflow-hidden bg-[#ECE7DD]">
-        <img src={p.image} alt={p.name} className={"product-img h-full w-full object-cover " + (soldOut ? "grayscale" : "")} loading="lazy" />
-        {soldOut ? (
-          <span className="absolute bottom-2 left-2 bg-[#111110] px-2 py-1 font-mono text-[13px] md:bottom-auto md:left-auto md:right-2.5 md:top-2.5 md:text-[13px] text-[#F8F6F1] font-medium">Sold out</span>
-        ) : low ? (
-          <span className="absolute bottom-2 left-2 bg-[#B8532A] px-2 py-1 font-mono text-[13px] text-white md:bottom-auto md:left-auto md:right-2.5 md:top-2.5 md:text-[13px] font-medium">Only {stock!.qty} left</span>
-        ) : null}
-        <button
-          disabled={soldOut}
-          onClick={() => onAdd(edition)}
-          className="absolute inset-x-0 bottom-0 hidden h-11 translate-y-full items-center justify-center gap-2 bg-[#111110] font-mono text-[13px] text-[#F8F6F1] transition duration-500 hover:bg-[#B8532A] group-hover:translate-y-0 disabled:bg-[#111110]/60 md:flex font-medium"
-        >
-          <Plus className="h-3.5 w-3.5" /> {soldOut ? "Sold out" : "Add to bag"}
-        </button>
-      </div>
-      <div className="flex flex-1 flex-col pt-3">
-        <div className="flex items-start justify-between gap-2">
-          <h3 className="font-serif text-[16px] leading-[1.15] md:text-[19px]">{p.name}</h3>
-          <span className="shrink-0 font-mono text-[11px] md:text-[12px]">{formatKsh(p.priceKsh)}</span>
-        </div>
-        
-        <div className="mt-3 flex items-center gap-1.5">
-          {p.editions.map((e) => (
-            <button
-              key={e.name}
-              onClick={() => onEdition(e.name)}
-              title={e.name}
-              aria-label={"Select " + e.name}
-              className={"h-4 w-4 rounded-full border transition " + (edition === e.name ? "ring-1 ring-[#111110] ring-offset-2 ring-offset-[#F8F6F1]" : "border-[#111110]/20")}
-              style={{ background: e.hex }}
-            />
-          ))}
-          
-        </div>
-        <button
-          disabled={soldOut}
-          onClick={() => onAdd(edition)}
-          className="mt-3 flex h-10 items-center justify-center gap-1.5 border border-[#111110] font-mono text-[13px] transition hover:bg-[#111110] hover:text-[#F8F6F1] disabled:opacity-40 md:hidden font-medium"
-        >
-          <Plus className="h-3 w-3" /> {soldOut ? "Sold out" : "Add"}
-        </button>
-      </div>
-    </Reveal>
   );
 }
 
@@ -527,31 +621,51 @@ function CustomEdition() {
   );
 }
 
+
 function Atelier() {
   return (
-    <section id="atelier" className="scroll-mt-16 border-b border-[#111110]/12">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 lg:grid-cols-12">
-        <Reveal className="relative min-h-[320px] overflow-hidden lg:col-span-5">
-          <img src="/images/product-vase.webp" alt="Terracotta vessel on a gallery plinth" className="absolute inset-0 h-full w-full object-cover" loading="lazy" />
-        </Reveal>
-        <div className="px-4 py-12 md:px-10 lg:col-span-7 lg:py-20">
-          <Reveal>
-            <h2 className="max-w-[640px] font-serif text-[36px] leading-[1.02] tracking-[-0.02em] md:text-[56px]">
-              Made in small batches by artisans in Westgate &amp; Lavington.
-            </h2>
-          </Reveal>
-          <div className="mt-10 grid gap-px bg-[#111110]/12 sm:grid-cols-3">
-            {[
-              ["01", "Sourced", "Full-grain hides from Kenyan tanneries, clay from the Aberdares foothills, sisal and cotton from local growers."],
-              ["02", "Crafted", "Saddle-stitched by hand, wheel-thrown and kiln-fired, woven on traditional looms. Each piece is signed and numbered."],
-              ["03", "Delivered", "Same-day Nairobi rider, G4S courier to Mombasa, Kisumu and Nakuru, or free pickup at our Lavington atelier."],
-            ].map(([n, t, d], i) => (
-              <Reveal key={n} delay={i * 100} className="bg-[#F8F6F1] p-5">
-                <div className="font-serif text-[24px] leading-none text-[#B8532A]">{t}</div>
-                <p className="mt-2 text-[13px] leading-relaxed text-[#111110]/65">{d}</p>
-              </Reveal>
-            ))}
+    <section id="atelier" className="border-t border-[#241A1C]/10 bg-[#ECE5DE] py-14 sm:py-20">
+      <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-8 px-5 sm:px-8 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#571722]">
+            About The Brand
+          </p>
+          <p className="mt-3 text-[14px] leading-[1.7] text-[#5B4D4F]">
+            We create interior and travel objects in Nairobi that combine quiet proportion, tactile natural materials, and local kiln &amp; leather craft.
+          </p>
+          <Link
+            href="/track"
+            className="mt-5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#241A1C] no-underline hover:text-[#571722]"
+          >
+            <span>Track an Order</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <div className="md:col-span-4">
+          <div className="overflow-hidden rounded-[20px] bg-[#E3DAD1]">
+            <img
+              src="/images/product-desk.webp"
+              alt="Walnut and saddle leather desk tray"
+              className="aspect-[4/3] w-full object-cover"
+            />
           </div>
+        </div>
+        <div className="md:col-span-4">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#571722]">
+            Stay In Touch
+          </p>
+          <p className="mt-3 text-[14px] leading-[1.7] text-[#5B4D4F]">
+            Westgate &amp; Lavington Atelier, Nairobi. Same-day Nairobi rider delivery; free on orders over {formatKsh(FREE_NAIROBI_THRESHOLD)}.
+          </p>
+          <a
+            href={"https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hello Kora Studio, I'd like to enquire about an order.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 inline-flex items-center gap-1.5 text-[11.5px] font-semibold uppercase tracking-[0.16em] text-[#241A1C] no-underline hover:text-[#571722]"
+          >
+            <span>WhatsApp Atelier</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
         </div>
       </div>
     </section>
@@ -559,45 +673,14 @@ function Atelier() {
 }
 
 export function Footer() {
-  const bag = useContext(Ctx);
   return (
-    <footer className="bg-[#111110] text-[#F8F6F1]">
-      <div className="mx-auto max-w-[1440px] px-4 pt-14 md:px-8">
-        <div className="grid gap-10 border-b border-[#F8F6F1]/14 pb-12 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <div className="font-serif text-[64px] leading-[0.85] tracking-[-0.03em] md:text-[120px]">Kora</div>
-            <p className="mt-4 max-w-[360px] text-[13.5px] leading-relaxed text-[#F8F6F1]/60">
-              Contemporary Kenyan craft. Westgate &amp; Lavington Atelier, Nairobi.
-            </p>
-          </div>
-          <div>
-            <div className="font-mono text-[13px] text-[#F8F6F1]/45 font-medium">Shop</div>
-            <ul className="mt-4 space-y-2 text-[14px]">
-              <li><a href="/#shop" className="hover:text-[#E29A6E]">Collection</a></li>
-              <li><a href="/#custom" className="hover:text-[#E29A6E]">Custom pieces</a></li>
-              <li><Link href="/track" className="hover:text-[#E29A6E]">Track an order</Link></li>
-              {bag && (
-                <li>
-                  <button onClick={bag.openStylist} className="flex items-center gap-1.5 text-[#E29A6E] hover:text-[#F8F6F1]">
-                    Ask us a question
-                  </button>
-                </li>
-              )}
-            </ul>
-          </div>
-          <div>
-            <div className="font-mono text-[13px] text-[#F8F6F1]/45 font-medium">Contact</div>
-            <ul className="mt-4 space-y-2 font-mono text-[12px]">
-              <li><a href={"https://wa.me/" + WHATSAPP} target="_blank" rel="noreferrer" className="hover:text-[#E29A6E]">WhatsApp +254 113 196 070</a></li>
-              <li><a href="mailto:orders@korastudio.co.ke" className="hover:text-[#E29A6E]">orders@korastudio.co.ke</a></li>
-              <li className="text-[#F8F6F1]/55">Mon–Sat · 9:00–18:00 EAT</li>
-            </ul>
-          </div>
-        </div>
-        <div className="flex flex-col gap-2 py-5 font-mono text-[13px] text-[#F8F6F1]/45 sm:flex-row sm:justify-between font-medium">
-          <span>© 2026 Kora Studio Nairobi</span>
-          <span>Website by Origin Technologies</span>
-          <Link href="/admin" className="hover:text-[#F8F6F1]">Staff login</Link>
+    <footer className="border-t border-[#241A1C]/10 bg-[#571722] py-10 text-[#E6D3D6]">
+      <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-4 px-5 text-[12px] sm:flex-row sm:items-center sm:px-8">
+        <Logo dark />
+        <div className="flex flex-wrap items-center gap-5 uppercase tracking-[0.14em] text-[11px]">
+          <Link href="/track" className="text-[#F3EFEA]/80 no-underline hover:text-white">Track Order</Link>
+          <Link href="/admin" className="text-[#F3EFEA]/80 no-underline hover:text-white">Atelier Admin</Link>
+          <span>Nairobi · M-Pesa &amp; Courier</span>
         </div>
       </div>
     </footer>
